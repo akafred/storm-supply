@@ -11,5 +11,8 @@ defineProps<{
 </script>
 
 <template>
-  <div>{{ todo.text }}</div>
+  <div>
+    {{ todo.text }}
+    <span v-if="todo.completed" data-testid="todo-completed"></span>
+  </div>
 </template>

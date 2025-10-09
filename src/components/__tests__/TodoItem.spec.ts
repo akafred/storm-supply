@@ -11,4 +11,13 @@ describe('TodoItem', () => {
 
     expect(wrapper.text()).toContain('Buy milk')
   })
+
+  it('should show completed state', () => {
+    const todo = { id: 1, text: 'Buy milk', completed: true }
+    const wrapper = mount(TodoItem, {
+      props: { todo }
+    })
+
+    expect(wrapper.find('[data-testid="todo-completed"]').exists()).toBe(true)
+  })
 })
