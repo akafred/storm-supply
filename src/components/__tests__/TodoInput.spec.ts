@@ -1,0 +1,14 @@
+import { describe, it, expect } from 'vitest'
+import { mount } from '@vue/test-utils'
+import TodoInput from '../TodoInput.vue'
+
+describe('TodoInput', () => {
+  it('should accept text input', async () => {
+    const wrapper = mount(TodoInput)
+    const input = wrapper.find('[data-testid="todo-input"]')
+
+    await input.setValue('Buy milk')
+
+    expect((input.element as HTMLInputElement).value).toBe('Buy milk')
+  })
+})
