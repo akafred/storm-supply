@@ -2,14 +2,22 @@
 
 A small Vue 3 application built with Test-Driven Development practices.
 
+## Developer Workflow
+
+This project uses **Kent Beck's TDD + Tidy First** methodology with automated workflow support:
+- `/tdd-plan <description>` - Create test plan
+- `/go` - Execute Red-Green-Refactor cycle
+- See **[AGENTS.md](AGENTS.md)** for complete workflow guide
+
 ## Tech Stack
 
 - **Vue 3** with TypeScript and Vite
 - **Vitest** for unit testing
 - **Playwright** for e2e testing
 - **ESLint + Prettier** for code quality
+- **TDD Guard** for TDD enforcement
 
-See [ADR-0002](docs/adr/0002-use-minimal-viable-vue-3-toolchain.md) for the rationale behind these choices.
+See [ADR-0002](docs/adr/0002-use-minimal-viable-vue-3-toolchain.md) and [ADR-0005](docs/adr/0005-operationalize-kent-beck-tdd-workflow.md) for rationale.
 
 ## Architecture Decision Records
 

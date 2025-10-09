@@ -8,6 +8,7 @@ This directory contains Architecture Decision Records (ADRs) using Michael Nygar
 - [ADR-0002](0002-use-minimal-viable-vue-3-toolchain.md) - Use Minimal Viable Vue 3 Toolchain
 - [ADR-0003](0003-use-tdd-guard-for-test-enforcement.md) - Use TDD Guard for Test Enforcement
 - [ADR-0004](0004-manual-e2e-orchestration-with-unit-tdd.md) - Manual E2E Orchestration with Unit TDD
+- [ADR-0005](0005-operationalize-kent-beck-tdd-workflow.md) - Operationalize Kent Beck's TDD + Tidy First Workflow
 
 ## Format
 

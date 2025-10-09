@@ -4,6 +4,26 @@
 
 This file contains AI-specific development constraints and workflows.
 
+## Kent Beck TDD Workflow
+
+This project implements Kent Beck's TDD + Tidy First methodology via Claude Code extensions.
+
+**Key Resources:**
+- **[AGENTS.md](AGENTS.md)** - Complete workflow guide, commands, and agents
+- **[ADR-0005](docs/adr/0005-operationalize-kent-beck-tdd-workflow.md)** - Implementation rationale
+
+**Commands:**
+- `/tdd-plan <description>` - Create test plan (plan.md)
+- `/go` - Execute one Red-Green-Refactor cycle
+
+**Agents:**
+- `tdd-driver` - Autonomously implement features with TDD
+- `tidy-first-reviewer` - Enforce commit separation
+
+**Commit Conventions:**
+- `[BEHAVIOR]` - New features, bug fixes
+- `[TIDY]` - Refactoring, renaming (no behavior change)
+
 ## TDD Guard Enforcement
 
 This project uses **[tdd-guard](https://github.com/nizos/tdd-guard)** to enforce Test-Driven Development.
