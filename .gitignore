@@ -36,3 +36,4 @@ playwright-report/
 !.claude/
 .claude/tdd-guard/data/test.json
 .claude/tdd-guard/data/modifications.json
+.claude/settings.local.json
