@@ -11,6 +11,9 @@ export function useTodoStore() {
   let nextId = 1
 
   function addTodo(text: string) {
+    if (!text.trim()) {
+      return
+    }
     todos.value.push({
       id: nextId++,
       text,

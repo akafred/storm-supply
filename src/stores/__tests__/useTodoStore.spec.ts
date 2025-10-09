@@ -46,4 +46,23 @@ describe('useTodoStore', () => {
     expect(store.todos.value).toHaveLength(1)
     expect(store.todos.value[0]!.text).toBe('Walk dog')
   })
+
+  it('should handle invalid todo operations', () => {
+    const store = useTodoStore()
+
+    // Should not add empty todo text
+    store.addTodo('')
+    expect(store.todos.value).toHaveLength(0)
+
+    // Should handle toggling non-existent todo
+    store.addTodo('Valid todo')
+    const initialState = store.todos.value[0]!.completed
+    store.toggleTodo(999) // Non-existent ID
+    expect(store.todos.value[0]!.completed).toBe(initialState)
+
+    // Should handle deleting non-existent todo
+    const initialLength = store.todos.value.length
+    store.deleteTodo(999) // Non-existent ID
+    expect(store.todos.value).toHaveLength(initialLength)
+  })
 })
