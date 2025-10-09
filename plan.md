@@ -24,11 +24,11 @@ Build a todo application with basic CRUD functionality. Users can add, view, com
 
 ### Unit Tests (Business Logic)
 - [x] Todo store should initialize with empty list
-- [ ] Todo store should add new todo
-- [ ] Todo store should toggle todo completion status
-- [ ] Todo store should delete todo by id
-- [ ] Todo store should generate unique IDs for todos
-- [ ] Todo store should handle invalid todo operations
+- [x] Todo store should add new todo
+- [x] Todo store should toggle todo completion status
+- [x] Todo store should delete todo by id
+- [x] Todo store should generate unique IDs for todos (implemented as part of delete)
+- [x] Todo store should handle invalid todo operations
 
 ### Edge Cases
 - [ ] Should reject empty todo text
