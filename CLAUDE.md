@@ -4,6 +4,11 @@
 
 This file contains AI-specific development constraints and workflows.
 
+## Product Context
+
+- **[Product Brief](docs/PRODUCT_BRIEF.md)** - What we're building and why
+- **[Roadmap](docs/ROADMAP.md)** - Implementation priorities (Now/Next/Later)
+
 ## Kent Beck TDD Workflow
 
 This project implements Kent Beck's TDD + Tidy First methodology via Claude Code extensions.

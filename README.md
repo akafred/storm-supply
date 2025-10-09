@@ -1,6 +1,12 @@
 # storm-supply
 
-A small Vue 3 application built with Test-Driven Development practices.
+A procurement optimization tool for Event Storming workshop supplies.
+
+## Documentation
+
+- **[Product Brief](docs/PRODUCT_BRIEF.md)** - Problem statement, users, and solution overview
+- **[Roadmap](docs/ROADMAP.md)** - Implementation plan (Now/Next/Later)
+- **[ADRs](docs/adr/README.md)** - Architecture Decision Records
 
 ## Developer Workflow
 
