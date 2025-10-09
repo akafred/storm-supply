@@ -5,7 +5,7 @@ Continue
 Build a todo application with basic CRUD functionality. Users can add, view, complete, and delete todos. E2E test serves as acceptance criteria. Drive implementation with unit tests.
 
 ## Acceptance Tests (E2E)
-- [ ] Should display empty todo list on initial load (written, failing)
+- [x] Should display empty todo list on initial load
 - [ ] Should add a new todo and display it in the list
 - [ ] Should mark todo as completed
 - [ ] Should delete a todo from the list
@@ -14,7 +14,7 @@ Build a todo application with basic CRUD functionality. Users can add, view, com
 
 ### Component/Integration Tests
 - [x] TodoList component should render empty state
-- [ ] TodoList component should display visible empty state message
+- [x] TodoList component should display visible empty state message
 - [x] TodoList component should render list of todos
 - [x] TodoItem component should display todo text
 - [x] TodoItem component should show completed state
