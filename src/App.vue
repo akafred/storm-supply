@@ -1,11 +1,15 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import TodoList from './components/TodoList.vue'
+import { useTodoStore } from './stores/useTodoStore'
+
+const store = useTodoStore()
+</script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+  <div>
+    <h1>Todo App</h1>
+    <TodoList :todos="store.todos.value" />
+  </div>
 </template>
 
 <style scoped></style>
