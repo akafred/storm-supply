@@ -1,10 +1,5 @@
 import { ref } from 'vue'
-
-export interface Todo {
-  id: number
-  text: string
-  completed: boolean
-}
+import type { Todo } from '../types/todo'
 
 const MAX_TODO_TEXT_LENGTH = 500
 

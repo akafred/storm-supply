@@ -1,11 +1,6 @@
 <script setup lang="ts">
 import TodoItem from './TodoItem.vue'
-
-interface Todo {
-  id: number
-  text: string
-  completed: boolean
-}
+import type { Todo } from '../types/todo'
 
 defineProps<{
   todos: Todo[]

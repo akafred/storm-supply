@@ -1,9 +1,5 @@
 <script setup lang="ts">
-interface Todo {
-  id: number
-  text: string
-  completed: boolean
-}
+import type { Todo } from '../types/todo'
 
 const props = defineProps<{
   todo: Todo
