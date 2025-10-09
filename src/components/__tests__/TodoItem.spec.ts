@@ -20,4 +20,26 @@ describe('TodoItem', () => {
 
     expect(wrapper.find('[data-testid="todo-completed"]').exists()).toBe(true)
   })
+
+  it('should emit toggle event when checkbox is clicked', async () => {
+    const todo = { id: 1, text: 'Buy milk', completed: false }
+    const wrapper = mount(TodoItem, {
+      props: { todo }
+    })
+
+    const checkbox = wrapper.find('[data-testid="todo-checkbox"]')
+    await checkbox.setValue(true)
+
+    expect(wrapper.emitted()).toHaveProperty('toggle')
+    expect(wrapper.emitted('toggle')?.[0]).toEqual([1])
+  })
+
+  it('should apply completed class when todo is completed', () => {
+    const todo = { id: 1, text: 'Buy milk', completed: true }
+    const wrapper = mount(TodoItem, {
+      props: { todo }
+    })
+
+    expect(wrapper.find('div').classes()).toContain('completed')
+  })
 })

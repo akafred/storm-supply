@@ -19,4 +19,18 @@ describe('App', () => {
     const todoItems = wrapper.findAll('[data-testid="todo-item"]')
     expect(todoItems).toHaveLength(1)
   })
+
+  it('should toggle todo completion when checkbox is clicked', async () => {
+    const wrapper = mount(App)
+
+    const input = wrapper.find('[data-testid="todo-input"]')
+    await input.setValue('Buy groceries')
+    await input.trigger('keyup.enter')
+
+    const checkbox = wrapper.find('[data-testid="todo-checkbox"]')
+    await checkbox.setValue(true)
+
+    const completedMarker = wrapper.find('[data-testid="todo-completed"]')
+    expect(completedMarker.exists()).toBe(true)
+  })
 })

@@ -8,13 +8,17 @@ const store = useTodoStore()
 const handleAddTodo = (text: string) => {
   store.addTodo(text)
 }
+
+const handleToggleTodo = (id: number) => {
+  store.toggleTodo(id)
+}
 </script>
 
 <template>
   <div>
     <h1>Todo App</h1>
     <TodoInput @add="handleAddTodo" />
-    <TodoList :todos="store.todos.value" />
+    <TodoList :todos="store.todos.value" @toggle="handleToggleTodo" />
   </div>
 </template>
 

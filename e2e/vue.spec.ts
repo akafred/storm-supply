@@ -21,3 +21,17 @@ test('should add a new todo and display it in the list', async ({ page }) => {
   await expect(todoItems).toHaveCount(1);
   await expect(todoItems.first()).toContainText('Buy groceries');
 })
+
+test('should mark todo as completed', async ({ page }) => {
+  await page.goto('/');
+
+  const input = page.locator('[data-testid="todo-input"]');
+  await input.fill('Buy groceries');
+  await input.press('Enter');
+
+  const todoItem = page.locator('[data-testid="todo-item"]').first();
+  const checkbox = todoItem.locator('[data-testid="todo-checkbox"]');
+  await checkbox.check();
+
+  await expect(todoItem).toHaveClass(/completed/);
+})
