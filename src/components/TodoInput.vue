@@ -1,6 +1,17 @@
 <script setup lang="ts">
+import { ref } from 'vue'
+
+const emit = defineEmits<{
+  add: [text: string]
+}>()
+
+const inputValue = ref('')
+
+const handleSubmit = () => {
+  emit('add', inputValue.value)
+}
 </script>
 
 <template>
-  <input data-testid="todo-input" />
+  <input v-model="inputValue" data-testid="todo-input" @submit="handleSubmit" />
 </template>

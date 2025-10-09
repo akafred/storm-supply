@@ -11,4 +11,15 @@ describe('TodoInput', () => {
 
     expect((input.element as HTMLInputElement).value).toBe('Buy milk')
   })
+
+  it('should emit add event on submit', async () => {
+    const wrapper = mount(TodoInput)
+    const input = wrapper.find('[data-testid="todo-input"]')
+
+    await input.setValue('Buy milk')
+    await input.trigger('submit')
+
+    expect(wrapper.emitted()).toHaveProperty('add')
+    expect(wrapper.emitted('add')?.[0]).toEqual(['Buy milk'])
+  })
 })
