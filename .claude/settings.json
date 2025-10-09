@@ -9,6 +9,19 @@
             "command": "tdd-guard"
           }
         ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".claude/hooks/tidy-first-review.sh"
+          },
+          {
+            "type": "command",
+            "command": ".claude/hooks/pre-commit.sh"
+          }
+        ]
       }
     ],
     "UserPromptSubmit": [

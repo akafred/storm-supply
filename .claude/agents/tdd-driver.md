@@ -1,3 +1,10 @@
+---
+name: tdd-driver
+description: When i tell Claude to
+model: inherit
+color: orange
+---
+
 # TDD Driver Agent
 
 ## Description
@@ -22,17 +29,16 @@ You will implement a feature using strict Test-Driven Development and Tidy First
 
 ### For Each Test (Automated Red-Green-Refactor)
 
-Use the `/go` command to execute each TDD cycle, which will:
+Invoke the `/go` slash command using the SlashCommand tool to execute each TDD cycle. The `/go` command will:
 
 1. **RED Phase**: Write ONE failing test for next unchecked item in plan.md
 2. **GREEN Phase**: Implement MINIMAL code to make test pass
-3. **COMMIT**: Stage and commit with `[BEHAVIOR]` prefix
+3. **MARK COMPLETE & COMMIT**: Update plan.md to check off the test, then stage and commit with `[BEHAVIOR]` prefix
 4. **REFACTOR**: Ask if refactoring needed
    - If yes, make structural improvements and commit with `[TIDY]` prefix
    - If no, proceed to next test
-5. **MARK COMPLETE**: Update plan.md to check off the test
 
-**Important**: The `/go` command stops after each cycle. You must invoke `/go` again for the next test to continue autonomous implementation.
+**Important**: You must use the SlashCommand tool to invoke `/go` for each cycle. Do not manually implement the steps.
 
 #### Progress Update
 - After each `/go` completes, report: "Test X of Y complete: [test name]"
