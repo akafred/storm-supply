@@ -32,5 +32,7 @@ describe('TodoList', () => {
 
     const todoItems = wrapper.findAll('[data-testid="todo-item"]')
     expect(todoItems).toHaveLength(2)
+    expect(todoItems[0]?.text()).toContain('Buy milk')
+    expect(todoItems[1]?.text()).toContain('Walk dog')
   })
 })

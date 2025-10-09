@@ -14,5 +14,5 @@ const handleSubmit = () => {
 </script>
 
 <template>
-  <input v-model="inputValue" data-testid="todo-input" @submit="handleSubmit" />
+  <input v-model="inputValue" data-testid="todo-input" @keyup.enter="handleSubmit" />
 </template>

@@ -9,3 +9,15 @@ test('should display empty todo list on initial load', async ({ page }) => {
   const todoItems = page.locator('[data-testid="todo-item"]');
   await expect(todoItems).toHaveCount(0);
 })
+
+test('should add a new todo and display it in the list', async ({ page }) => {
+  await page.goto('/');
+
+  const input = page.locator('[data-testid="todo-input"]');
+  await input.fill('Buy groceries');
+  await input.press('Enter');
+
+  const todoItems = page.locator('[data-testid="todo-item"]');
+  await expect(todoItems).toHaveCount(1);
+  await expect(todoItems.first()).toContainText('Buy groceries');
+})

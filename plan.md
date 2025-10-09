@@ -6,7 +6,7 @@ Build a todo application with basic CRUD functionality. Users can add, view, com
 
 ## Acceptance Tests (E2E)
 - [x] Should display empty todo list on initial load
-- [ ] Should add a new todo and display it in the list
+- [x] Should add a new todo and display it in the list
 - [ ] Should mark todo as completed
 - [ ] Should delete a todo from the list
 
