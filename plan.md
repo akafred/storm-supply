@@ -22,7 +22,7 @@ Build a todo application with basic CRUD functionality. Users can add, view, com
 - [x] TodoInput component should clear input after submit
 
 ### Unit Tests (Business Logic)
-- [ ] Todo store should initialize with empty list
+- [x] Todo store should initialize with empty list
 - [ ] Todo store should add new todo
 - [ ] Todo store should toggle todo completion status
 - [ ] Todo store should delete todo by id
