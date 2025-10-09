@@ -33,7 +33,7 @@ Build a todo application with basic CRUD functionality. Users can add, view, com
 ### Edge Cases
 - [x] Should reject empty todo text
 - [x] Should handle very long todo text
-- [ ] Should maintain todo order after operations
+- [x] Should maintain todo order after operations
 - [ ] Should handle rapid successive operations
 
 ## Notes

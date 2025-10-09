@@ -77,4 +77,35 @@ describe('useTodoStore', () => {
     expect(store.todos.value[0]!.text.length).toBeLessThanOrEqual(maxLength)
     expect(store.todos.value[0]!.text).toBe(longText.slice(0, maxLength))
   })
+
+  it('should maintain todo order after operations', () => {
+    const store = useTodoStore()
+
+    // Add todos in specific order
+    store.addTodo('First')
+    store.addTodo('Second')
+    store.addTodo('Third')
+
+    // Verify initial order
+    expect(store.todos.value[0]!.text).toBe('First')
+    expect(store.todos.value[1]!.text).toBe('Second')
+    expect(store.todos.value[2]!.text).toBe('Third')
+
+    // Toggle middle todo
+    const secondId = store.todos.value[1]!.id
+    store.toggleTodo(secondId)
+
+    // Order should remain the same
+    expect(store.todos.value[0]!.text).toBe('First')
+    expect(store.todos.value[1]!.text).toBe('Second')
+    expect(store.todos.value[2]!.text).toBe('Third')
+
+    // Delete first todo
+    const firstId = store.todos.value[0]!.id
+    store.deleteTodo(firstId)
+
+    // Remaining order should be maintained
+    expect(store.todos.value[0]!.text).toBe('Second')
+    expect(store.todos.value[1]!.text).toBe('Third')
+  })
 })
