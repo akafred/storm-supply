@@ -8,10 +8,15 @@ defineProps<{
 
 const emit = defineEmits<{
   toggle: [id: number]
+  delete: [id: number]
 }>()
 
 const handleToggle = (id: number) => {
   emit('toggle', id)
+}
+
+const handleDelete = (id: number) => {
+  emit('delete', id)
 }
 </script>
 
@@ -23,6 +28,7 @@ const handleToggle = (id: number) => {
       :key="todo.id"
       :todo="todo"
       @toggle="handleToggle"
+      @delete="handleDelete"
     />
   </div>
 </template>

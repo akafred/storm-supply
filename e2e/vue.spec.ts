@@ -24,4 +24,10 @@ test('todo app user journey', async ({ page }) => {
   await checkbox.check();
 
   await expect(todoItem).toHaveClass(/completed/);
+
+  // Should delete a todo from the list
+  const deleteButton = todoItem.locator('[data-testid="todo-delete"]');
+  await deleteButton.click();
+
+  await expect(todoItems).toHaveCount(0);
 })

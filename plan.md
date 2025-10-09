@@ -8,7 +8,7 @@ Build a todo application with basic CRUD functionality. Users can add, view, com
 - [x] Should display empty todo list on initial load
 - [x] Should add a new todo and display it in the list
 - [x] Should mark todo as completed
-- [ ] Should delete a todo from the list
+- [x] Should delete a todo from the list
 
 ## Test Checklist (Unit tests drive implementation)
 

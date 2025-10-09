@@ -33,4 +33,21 @@ describe('App', () => {
     const completedMarker = wrapper.find('[data-testid="todo-completed"]')
     expect(completedMarker.exists()).toBe(true)
   })
+
+  it('should delete todo when delete button is clicked', async () => {
+    const wrapper = mount(App)
+
+    const input = wrapper.find('[data-testid="todo-input"]')
+    await input.setValue('Buy groceries')
+    await input.trigger('keyup.enter')
+
+    let todoItems = wrapper.findAll('[data-testid="todo-item"]')
+    expect(todoItems).toHaveLength(1)
+
+    const deleteButton = wrapper.find('[data-testid="todo-delete"]')
+    await deleteButton.trigger('click')
+
+    todoItems = wrapper.findAll('[data-testid="todo-item"]')
+    expect(todoItems).toHaveLength(0)
+  })
 })

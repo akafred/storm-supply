@@ -42,4 +42,17 @@ describe('TodoItem', () => {
 
     expect(wrapper.find('div').classes()).toContain('completed')
   })
+
+  it('should emit delete event when delete button is clicked', async () => {
+    const todo = { id: 1, text: 'Buy milk', completed: false }
+    const wrapper = mount(TodoItem, {
+      props: { todo }
+    })
+
+    const deleteButton = wrapper.find('[data-testid="todo-delete"]')
+    await deleteButton.trigger('click')
+
+    expect(wrapper.emitted()).toHaveProperty('delete')
+    expect(wrapper.emitted('delete')?.[0]).toEqual([1])
+  })
 })

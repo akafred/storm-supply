@@ -7,10 +7,15 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   toggle: [id: number]
+  delete: [id: number]
 }>()
 
 const handleToggle = () => {
   emit('toggle', props.todo.id)
+}
+
+const handleDelete = () => {
+  emit('delete', props.todo.id)
 }
 </script>
 
@@ -24,5 +29,6 @@ const handleToggle = () => {
     />
     {{ todo.text }}
     <span v-if="todo.completed" data-testid="todo-completed"></span>
+    <button data-testid="todo-delete" @click="handleDelete">Delete</button>
   </div>
 </template>
