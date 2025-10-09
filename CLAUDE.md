@@ -1,12 +1,8 @@
 # Claude Code Development Notes
 
-## Architecture Decision Records
+**See [README.md](README.md) for project overview, tech stack, and Architecture Decision Records.**
 
-This project uses **Architecture Decision Records (ADRs)** in Michael Nygard's brief format.
-
-**IMPORTANT:** ADRs are immutable. Once written, the content should not be changed (except for typos and status changes).
-
-At the start of a session check [docs/adr/README.md](docs/adr/README.md) for the index of existing ADRs and their statuses.
+This file contains AI-specific development constraints and workflows.
 
 ## TDD Guard Enforcement
 

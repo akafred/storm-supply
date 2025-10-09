@@ -1,6 +1,23 @@
 # storm-supply
 
-This template should help get you started developing with Vue 3 in Vite.
+A small Vue 3 application built with Test-Driven Development practices.
+
+## Tech Stack
+
+- **Vue 3** with TypeScript and Vite
+- **Vitest** for unit testing
+- **Playwright** for e2e testing
+- **ESLint + Prettier** for code quality
+
+See [ADR-0002](docs/adr/0002-use-minimal-viable-vue-3-toolchain.md) for the rationale behind these choices.
+
+## Architecture Decision Records
+
+This project uses **Architecture Decision Records (ADRs)** in Michael Nygard's brief format to document significant technical decisions.
+
+**IMPORTANT:** ADRs are immutable. Once written, the content should not be changed (except for typos and status changes). If a decision changes, supersede it with a new ADR.
+
+See [docs/adr/README.md](docs/adr/README.md) for the index of existing ADRs and detailed guidelines.
 
 ## Recommended IDE Setup
 
