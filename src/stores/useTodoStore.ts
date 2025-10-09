@@ -6,6 +6,8 @@ export interface Todo {
   completed: boolean
 }
 
+const MAX_TODO_TEXT_LENGTH = 500
+
 export function useTodoStore() {
   const todos = ref<Todo[]>([])
   let nextId = 1
@@ -14,8 +16,7 @@ export function useTodoStore() {
     if (!text.trim()) {
       return
     }
-    const maxLength = 500
-    const truncatedText = text.slice(0, maxLength)
+    const truncatedText = text.slice(0, MAX_TODO_TEXT_LENGTH)
     todos.value.push({
       id: nextId++,
       text: truncatedText,
