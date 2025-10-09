@@ -34,4 +34,16 @@ describe('useTodoStore', () => {
 
     expect(store.todos.value[0]!.completed).toBe(false)
   })
+
+  it('should delete todo by id', () => {
+    const store = useTodoStore()
+    store.addTodo('Buy milk')
+    store.addTodo('Walk dog')
+    const todoId = store.todos.value[0]!.id
+
+    store.deleteTodo(todoId)
+
+    expect(store.todos.value).toHaveLength(1)
+    expect(store.todos.value[0]!.text).toBe('Walk dog')
+  })
 })

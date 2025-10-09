@@ -8,10 +8,11 @@ export interface Todo {
 
 export function useTodoStore() {
   const todos = ref<Todo[]>([])
+  let nextId = 1
 
   function addTodo(text: string) {
     todos.value.push({
-      id: 1,
+      id: nextId++,
       text,
       completed: false
     })
@@ -24,9 +25,14 @@ export function useTodoStore() {
     }
   }
 
+  function deleteTodo(id: number) {
+    todos.value = todos.value.filter(t => t.id !== id)
+  }
+
   return {
     todos,
     addTodo,
-    toggleTodo
+    toggleTodo,
+    deleteTodo
   }
 }
