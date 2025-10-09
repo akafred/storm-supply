@@ -19,7 +19,7 @@ Build a todo application with basic CRUD functionality. Users can add, view, com
 - [x] TodoItem component should show completed state
 - [x] TodoInput component should accept text input
 - [x] TodoInput component should emit add event on submit
-- [ ] TodoInput component should clear input after submit
+- [x] TodoInput component should clear input after submit
 
 ### Unit Tests (Business Logic)
 - [ ] Todo store should initialize with empty list

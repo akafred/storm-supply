@@ -9,6 +9,7 @@ const inputValue = ref('')
 
 const handleSubmit = () => {
   emit('add', inputValue.value)
+  inputValue.value = ''
 }
 </script>
 
