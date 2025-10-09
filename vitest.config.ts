@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'node:url'
 import { mergeConfig, defineConfig, configDefaults } from 'vitest/config'
 import viteConfig from './vite.config'
+import { VitestReporter } from 'tdd-guard-vitest'
 
 export default mergeConfig(
   viteConfig,
@@ -9,6 +10,10 @@ export default mergeConfig(
       environment: 'jsdom',
       exclude: [...configDefaults.exclude, 'e2e/**'],
       root: fileURLToPath(new URL('./', import.meta.url)),
+      reporters: [
+        'default',
+        new VitestReporter('/Users/kjetiljd/Projects/akafred/storm-supply'),
+      ],
     },
   }),
 )

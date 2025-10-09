@@ -31,3 +31,8 @@ coverage
 
 test-results/
 playwright-report/
+
+!CLAUDE.md
+!.claude/
+.claude/tdd-guard/data/test.json
+.claude/tdd-guard/data/modifications.json
