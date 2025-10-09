@@ -14,9 +14,11 @@ export function useTodoStore() {
     if (!text.trim()) {
       return
     }
+    const maxLength = 500
+    const truncatedText = text.slice(0, maxLength)
     todos.value.push({
       id: nextId++,
-      text,
+      text: truncatedText,
       completed: false
     })
   }

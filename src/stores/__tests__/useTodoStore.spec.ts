@@ -65,4 +65,16 @@ describe('useTodoStore', () => {
     store.deleteTodo(999) // Non-existent ID
     expect(store.todos.value).toHaveLength(initialLength)
   })
+
+  it('should handle very long todo text', () => {
+    const store = useTodoStore()
+    const maxLength = 500
+    const longText = 'a'.repeat(1000)
+
+    store.addTodo(longText)
+
+    expect(store.todos.value).toHaveLength(1)
+    expect(store.todos.value[0]!.text.length).toBeLessThanOrEqual(maxLength)
+    expect(store.todos.value[0]!.text).toBe(longText.slice(0, maxLength))
+  })
 })
