@@ -31,8 +31,8 @@ Build a todo application with basic CRUD functionality. Users can add, view, com
 - [x] Todo store should handle invalid todo operations
 
 ### Edge Cases
-- [ ] Should reject empty todo text
-- [ ] Should handle very long todo text
+- [x] Should reject empty todo text
+- [x] Should handle very long todo text
 - [ ] Should maintain todo order after operations
 - [ ] Should handle rapid successive operations
 
