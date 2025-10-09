@@ -34,7 +34,7 @@ Build a todo application with basic CRUD functionality. Users can add, view, com
 - [x] Should reject empty todo text
 - [x] Should handle very long todo text
 - [x] Should maintain todo order after operations
-- [ ] Should handle rapid successive operations
+- [x] Should handle rapid successive operations
 
 ## Notes
 - Start with the first e2e test to establish the user-facing behavior

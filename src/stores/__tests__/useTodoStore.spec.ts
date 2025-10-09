@@ -108,4 +108,29 @@ describe('useTodoStore', () => {
     expect(store.todos.value[0]!.text).toBe('Second')
     expect(store.todos.value[1]!.text).toBe('Third')
   })
+
+  it('should handle rapid successive operations', () => {
+    const store = useTodoStore()
+
+    // Perform multiple rapid operations
+    store.addTodo('Task 1')
+    store.addTodo('Task 2')
+    store.addTodo('Task 3')
+
+    const id1 = store.todos.value[0]!.id
+    const id2 = store.todos.value[1]!.id
+
+    store.toggleTodo(id1)
+    store.toggleTodo(id2)
+    store.deleteTodo(id1)
+    store.addTodo('Task 4')
+    store.toggleTodo(id2)
+
+    // Verify final state is consistent
+    expect(store.todos.value).toHaveLength(3)
+    expect(store.todos.value[0]!.text).toBe('Task 2')
+    expect(store.todos.value[0]!.completed).toBe(false)
+    expect(store.todos.value[1]!.text).toBe('Task 3')
+    expect(store.todos.value[2]!.text).toBe('Task 4')
+  })
 })
