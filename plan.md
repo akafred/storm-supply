@@ -11,7 +11,7 @@ Add persistence to the todo app so todos survive page refreshes. Start with an A
 ### E2E Tests (Acceptance Criteria)
 - [x] Should persist todos across page reload (test written, failing)
 - [x] Should restore todo completion status after refresh
-- [ ] Should handle empty storage on first load
+- [x] Should handle empty storage on first load
 - [ ] Should handle corrupted storage data gracefully
 
 ### Unit Tests (Storage Layer)

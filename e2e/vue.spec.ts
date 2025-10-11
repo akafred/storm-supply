@@ -79,3 +79,28 @@ test('should restore todo completion status after refresh', async ({ page }) => 
   const reloadedCheckbox = reloadedTodoItem.locator('[data-testid="todo-checkbox"]');
   await expect(reloadedCheckbox).toBeChecked();
 })
+
+test('should handle empty storage on first load', async ({ page, context }) => {
+  // Clear localStorage before test
+  await context.clearCookies();
+  await page.goto('/');
+  await page.evaluate(() => localStorage.clear());
+
+  // Reload to ensure clean slate
+  await page.reload();
+
+  // Verify app loads with empty todo list
+  const todoList = page.locator('[data-testid="todo-list"]');
+  await expect(todoList).toBeVisible();
+
+  const todoItems = page.locator('[data-testid="todo-item"]');
+  await expect(todoItems).toHaveCount(0);
+
+  // Verify app is functional - can add todo after starting empty
+  const input = page.locator('[data-testid="todo-input"]');
+  await input.fill('First todo');
+  await input.press('Enter');
+
+  await expect(todoItems).toHaveCount(1);
+  await expect(todoItems.first()).toContainText('First todo');
+})

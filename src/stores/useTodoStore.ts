@@ -20,7 +20,7 @@ export function useTodoStore() {
           nextId = Math.max(...parsed.map((t: Todo) => t.id)) + 1
         }
       }
-    } catch (error) {
+    } catch {
       // Ignore parse errors
     }
   }
