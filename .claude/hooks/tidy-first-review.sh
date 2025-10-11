@@ -36,6 +36,7 @@ Rules:
 - Extracting functions = STRUCTURAL
 - Bug fixes = BEHAVIORAL
 - Improving comments/docs = STRUCTURAL
+- Adding/modifying tooling/hooks/ai dev infrastructure = STRUCTURAL
 
 Output ONLY one of:
 - STRUCTURAL
@@ -94,9 +95,16 @@ if [ "$CHANGE_TYPE" = "STRUCTURAL" ] && [ "$HAS_TIDY" -eq 0 ]; then
   JSON_OUTPUT=$(cat <<EOF
 {
   "continue": false,
-  "stopReason": "Structural changes must use [TIDY] prefix",
   "suppressOutput": true,
-  "systemMessage": "❌ Structural changes must use [TIDY] prefix. This commit contains structural changes (refactoring, renaming) but the commit message doesn't start with [TIDY]. Please update the commit message."
+  "hookSpecificOutput": {
+    "hookEventName": "PreToolUse",
+    "permissionDecision": "ask",
+    "permissionDecisionReason": "⚠️  This commit contains STRUCTURAL changes (refactoring, renaming, documentation) but the commit message doesn't start with [TIDY].
+
+Structural changes should use the [TIDY] prefix to separate them from behavioral changes.
+
+Do you want to proceed with this commit message, or update it to use [TIDY]?"
+  }
 }
 EOF
   )
@@ -109,9 +117,16 @@ if [ "$CHANGE_TYPE" = "BEHAVIORAL" ] && [ "$HAS_BEHAVIOR" -eq 0 ]; then
   JSON_OUTPUT=$(cat <<EOF
 {
   "continue": false,
-  "stopReason": "Behavioral changes must use [BEHAVIOR] prefix",
   "suppressOutput": true,
-  "systemMessage": "❌ Behavioral changes must use [BEHAVIOR] prefix. This commit contains behavioral changes (new features, tests, bug fixes) but the commit message doesn't start with [BEHAVIOR]. Please update the commit message."
+  "hookSpecificOutput": {
+    "hookEventName": "PreToolUse",
+    "permissionDecision": "ask",
+    "permissionDecisionReason": "⚠️  This commit contains BEHAVIORAL changes (new features, tests, bug fixes) but the commit message doesn't start with [BEHAVIOR].
+
+Behavioral changes should use the [BEHAVIOR] prefix to separate them from structural changes.
+
+Do you want to proceed with this commit message, or update it to use [BEHAVIOR]?"
+  }
 }
 EOF
   )
