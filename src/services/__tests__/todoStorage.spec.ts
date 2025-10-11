@@ -20,6 +20,17 @@ describe('todoStorage', () => {
       const stored = localStorage.getItem('storm-supply-todos')
       expect(stored).toBe(JSON.stringify(todos))
     })
+
+    it('should clear storage when todos are empty', () => {
+      // First save some todos
+      localStorage.setItem('storm-supply-todos', JSON.stringify([{ id: 1, text: 'Test', completed: false }]))
+
+      // Then save empty array
+      saveTodos([])
+
+      const stored = localStorage.getItem('storm-supply-todos')
+      expect(stored).toBeNull()
+    })
   })
 
   describe('loadTodos', () => {
