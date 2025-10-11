@@ -1,7 +1,13 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { useTodoStore } from '../useTodoStore'
+import * as todoStorage from '../../services/todoStorage'
 
 describe('useTodoStore', () => {
+  beforeEach(() => {
+    localStorage.clear()
+    vi.clearAllMocks()
+  })
+
   it('should initialize with empty list', () => {
     const store = useTodoStore()
 
@@ -132,5 +138,17 @@ describe('useTodoStore', () => {
     expect(store.todos.value[0]!.completed).toBe(false)
     expect(store.todos.value[1]!.text).toBe('Task 3')
     expect(store.todos.value[2]!.text).toBe('Task 4')
+  })
+
+  describe('persistence integration', () => {
+    it('should auto-save when adding todo', () => {
+      const saveSpy = vi.spyOn(todoStorage, 'saveTodos')
+      const store = useTodoStore()
+
+      store.addTodo('Buy milk')
+
+      expect(saveSpy).toHaveBeenCalledExactlyOnceWith(store.todos.value)
+      expect(saveSpy).toHaveBeenCalledTimes(1)
+    })
   })
 })

@@ -1,5 +1,6 @@
 import { ref } from 'vue'
 import type { Todo } from '../types/todo'
+import { saveTodos } from '../services/todoStorage'
 
 const MAX_TODO_TEXT_LENGTH = 500
 
@@ -17,6 +18,7 @@ export function useTodoStore() {
       text: truncatedText,
       completed: false
     })
+    saveTodos(todos.value)
   }
 
   function toggleTodo(id: number) {
