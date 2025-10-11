@@ -1,14 +1,14 @@
 #!/bin/bash
 set -e
 
-# Capture stdin (JSON with tool info)
+# Debug: capture stdin to a variable first
 STDIN_INPUT=$(cat)
 
 # Extract command from JSON using jq
 COMMAND=$(echo "$STDIN_INPUT" | jq -r '.tool_input.command // empty')
 
-# Only run on git commit commands
-if [[ ! "$COMMAND" =~ git.*commit ]]; then
+# Only run on git commit commands - check stdin
+if [[ ! "$STDIN_INPUT" =~ git.*commit ]]; then
   exit 0
 fi
 

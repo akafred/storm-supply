@@ -1,0 +1,58 @@
+import { describe, it, expect } from 'vitest'
+import { mount } from '@vue/test-utils'
+import TodoItem from '../TodoItem.vue'
+
+describe('TodoItem', () => {
+  it('should display todo text', () => {
+    const todo = { id: 1, text: 'Buy milk', completed: false }
+    const wrapper = mount(TodoItem, {
+      props: { todo }
+    })
+
+    expect(wrapper.text()).toContain('Buy milk')
+  })
+
+  it('should show completed state', () => {
+    const todo = { id: 1, text: 'Buy milk', completed: true }
+    const wrapper = mount(TodoItem, {
+      props: { todo }
+    })
+
+    expect(wrapper.find('[data-testid="todo-completed"]').exists()).toBe(true)
+  })
+
+  it('should emit toggle event when checkbox is clicked', async () => {
+    const todo = { id: 1, text: 'Buy milk', completed: false }
+    const wrapper = mount(TodoItem, {
+      props: { todo }
+    })
+
+    const checkbox = wrapper.find('[data-testid="todo-checkbox"]')
+    await checkbox.setValue(true)
+
+    expect(wrapper.emitted()).toHaveProperty('toggle')
+    expect(wrapper.emitted('toggle')?.[0]).toEqual([1])
+  })
+
+  it('should apply completed class when todo is completed', () => {
+    const todo = { id: 1, text: 'Buy milk', completed: true }
+    const wrapper = mount(TodoItem, {
+      props: { todo }
+    })
+
+    expect(wrapper.find('div').classes()).toContain('completed')
+  })
+
+  it('should emit delete event when delete button is clicked', async () => {
+    const todo = { id: 1, text: 'Buy milk', completed: false }
+    const wrapper = mount(TodoItem, {
+      props: { todo }
+    })
+
+    const deleteButton = wrapper.find('[data-testid="todo-delete"]')
+    await deleteButton.trigger('click')
+
+    expect(wrapper.emitted()).toHaveProperty('delete')
+    expect(wrapper.emitted('delete')?.[0]).toEqual([1])
+  })
+})

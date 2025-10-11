@@ -1,0 +1,34 @@
+<script setup lang="ts">
+import type { Todo } from '../types/todo'
+
+const props = defineProps<{
+  todo: Todo
+}>()
+
+const emit = defineEmits<{
+  toggle: [id: number]
+  delete: [id: number]
+}>()
+
+const handleToggle = () => {
+  emit('toggle', props.todo.id)
+}
+
+const handleDelete = () => {
+  emit('delete', props.todo.id)
+}
+</script>
+
+<template>
+  <div :class="{ completed: todo.completed }" data-testid="todo-item">
+    <input
+      type="checkbox"
+      :checked="todo.completed"
+      data-testid="todo-checkbox"
+      @change="handleToggle"
+    />
+    {{ todo.text }}
+    <span v-if="todo.completed" data-testid="todo-completed"></span>
+    <button data-testid="todo-delete" @click="handleDelete">Delete</button>
+  </div>
+</template>
