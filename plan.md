@@ -6,10 +6,10 @@ Add persistence to the todo app so todos survive page refreshes. Start with an A
 ## Test Checklist
 
 ### Documentation
-- [ ] Write ADR for persistence storage mechanism decision
+- [x] Write ADR for persistence storage mechanism decision
 
 ### E2E Tests (Acceptance Criteria)
-- [ ] Should persist todos across page reload
+- [x] Should persist todos across page reload (test written, failing)
 - [ ] Should restore todo completion status after refresh
 - [ ] Should handle empty storage on first load
 - [ ] Should handle corrupted storage data gracefully
