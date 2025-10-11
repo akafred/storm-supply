@@ -26,7 +26,7 @@ ANALYSIS_FILE=$(mktemp)
 cat > "$ANALYSIS_FILE" << 'PROMPT'
 Analyze the following git diff and determine:
 
-1. Are the changes STRUCTURAL (refactoring, renaming, reorganizing) or BEHAVIORAL (new features, bug fixes, logic changes)?
+1. Are the changes STRUCTURAL (refactoring, renaming, reorganizing, documentation) or BEHAVIORAL (new features, bug fixes, logic changes)?
 2. Are they PURE (all one type) or MIXED (both types)?
 
 Rules:
@@ -35,6 +35,7 @@ Rules:
 - New features/methods = BEHAVIORAL
 - Extracting functions = STRUCTURAL
 - Bug fixes = BEHAVIORAL
+- Improving comments/docs = STRUCTURAL
 
 Output ONLY one of:
 - STRUCTURAL
@@ -52,6 +53,8 @@ echo "$DIFF" >> "$ANALYSIS_FILE"
 
 RESPONSE=$(claude -p "$(cat $ANALYSIS_FILE)")
 
+# Debug: print Claude's response
+echo "Claude response: $RESPONSE"
 
 # IF the response contains STRUCTURAL, BEHAVIORAL, or MIXED, use that
 if echo "$RESPONSE" | grep -q "STRUCTURAL"; then
