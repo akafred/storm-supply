@@ -1,11 +1,11 @@
 import { ref } from 'vue'
 import type { Todo } from '../types/todo'
-import { saveTodos } from '../services/todoStorage'
+import { saveTodos, loadTodos } from '../services/todoStorage'
 
 const MAX_TODO_TEXT_LENGTH = 500
 
 export function useTodoStore() {
-  const todos = ref<Todo[]>([])
+  const todos = ref<Todo[]>(loadTodos())
   let nextId = 1
 
   function addTodo(text: string) {

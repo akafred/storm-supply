@@ -174,5 +174,17 @@ describe('useTodoStore', () => {
 
       expect(saveSpy).toHaveBeenCalledExactlyOnceWith(store.todos.value)
     })
+
+    it('should load persisted todos on store initialization', () => {
+      const persistedTodos = [
+        { id: 1, text: 'Persisted todo', completed: false },
+        { id: 2, text: 'Another persisted todo', completed: true }
+      ]
+      vi.spyOn(todoStorage, 'loadTodos').mockReturnValue(persistedTodos)
+
+      const store = useTodoStore()
+
+      expect(store.todos.value).toEqual(persistedTodos)
+    })
   })
 })
