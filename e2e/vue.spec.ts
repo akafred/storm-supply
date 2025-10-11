@@ -31,3 +31,24 @@ test('todo app user journey', async ({ page }) => {
 
   await expect(todoItems).toHaveCount(0);
 })
+
+test('should persist todos across page reload', async ({ page }) => {
+  await page.goto('/');
+
+  // Add a todo
+  const input = page.locator('[data-testid="todo-input"]');
+  await input.fill('Persistent todo');
+  await input.press('Enter');
+
+  // Verify todo exists
+  const todoItems = page.locator('[data-testid="todo-item"]');
+  await expect(todoItems).toHaveCount(1);
+  await expect(todoItems.first()).toContainText('Persistent todo');
+
+  // Reload the page
+  await page.reload();
+
+  // Verify todo still exists after reload
+  await expect(todoItems).toHaveCount(1);
+  await expect(todoItems.first()).toContainText('Persistent todo');
+})

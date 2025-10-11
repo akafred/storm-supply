@@ -1,11 +1,52 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, beforeEach } from 'vitest'
 import { useTodoStore } from '../useTodoStore'
 
 describe('useTodoStore', () => {
+  beforeEach(() => {
+    localStorage.clear()
+  })
+
   it('should initialize with empty list', () => {
     const store = useTodoStore()
 
     expect(store.todos.value).toEqual([])
+  })
+
+  it('should load persisted todos on store initialization', () => {
+    localStorage.setItem('storm-supply-todos', JSON.stringify([
+      { id: 1, text: 'Persisted todo', completed: false }
+    ]))
+
+    const store = useTodoStore()
+
+    expect(store.todos.value).toEqual([
+      { id: 1, text: 'Persisted todo', completed: false }
+    ])
+  })
+
+  it('should auto-save when adding todo', () => {
+    const store = useTodoStore()
+
+    store.addTodo('New todo')
+
+    const saved = localStorage.getItem('storm-supply-todos')
+    expect(saved).toBeTruthy()
+    const parsed = JSON.parse(saved!)
+    expect(parsed).toHaveLength(1)
+    expect(parsed[0].text).toBe('New todo')
+  })
+
+  it('should auto-save when toggling todo completion', () => {
+    const store = useTodoStore()
+    store.addTodo('Test todo')
+    const todoId = store.todos.value[0]!.id
+
+    store.toggleTodo(todoId)
+
+    const saved = localStorage.getItem('storm-supply-todos')
+    expect(saved).toBeTruthy()
+    const parsed = JSON.parse(saved!)
+    expect(parsed[0].completed).toBe(true)
   })
 
   it('should add new todo', () => {
