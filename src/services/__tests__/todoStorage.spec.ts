@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
-import { saveTodos } from '../todoStorage'
+import { saveTodos, loadTodos } from '../todoStorage'
 import type { Todo } from '../../types/todo'
 
 describe('todoStorage', () => {
@@ -19,6 +19,26 @@ describe('todoStorage', () => {
 
       const stored = localStorage.getItem('storm-supply-todos')
       expect(stored).toBe(JSON.stringify(todos))
+    })
+  })
+
+  describe('loadTodos', () => {
+    it('should load todos from localStorage', () => {
+      const todos: Todo[] = [
+        { id: 1, text: 'Test todo', completed: false },
+        { id: 2, text: 'Another todo', completed: true }
+      ]
+      localStorage.setItem('storm-supply-todos', JSON.stringify(todos))
+
+      const loaded = loadTodos()
+
+      expect(loaded).toEqual(todos)
+    })
+
+    it('should return empty array when storage is empty', () => {
+      const loaded = loadTodos()
+
+      expect(loaded).toEqual([])
     })
   })
 })
