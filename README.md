@@ -2,12 +2,11 @@
 
 A small Vue 3 application built with Test-Driven Development practices.
 
-## Developer Workflow
+## Contributing
 
-This project uses **Kent Beck's TDD + Tidy First** methodology with automated workflow support:
-- `/tdd-plan <description>` - Create test plan
-- `/go` - Execute Red-Green-Refactor cycle
-- See **[AGENTS.md](AGENTS.md)** for complete workflow guide
+This project uses **Kent Beck's TDD + Tidy First** methodology with **micro-commits** practice.
+
+See **[CONTRIBUTING.md](CONTRIBUTING.md)** for development practices and workflow guidelines.
 
 ## Tech Stack
 

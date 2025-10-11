@@ -11,6 +11,7 @@ This project implements Kent Beck's TDD + Tidy First methodology via Claude Code
 **Key Resources:**
 - **[AGENTS.md](AGENTS.md)** - Complete workflow guide, commands, and agents
 - **[ADR-0005](docs/adr/0005-operationalize-kent-beck-tdd-workflow.md)** - Implementation rationale
+- **[ADR-0006](docs/adr/0006-adopt-micro-commits-practice.md)** - Micro-commits practice
 
 **Commands:**
 - `/tdd-plan <description>` - Create test plan (plan.md)
@@ -20,9 +21,16 @@ This project implements Kent Beck's TDD + Tidy First methodology via Claude Code
 - `tdd-driver` - Autonomously implement features with TDD
 - `tidy-first-reviewer` - Enforce commit separation
 
-**Commit Conventions:**
-- `[BEHAVIOR]` - New features, bug fixes
-- `[TIDY]` - Refactoring, renaming (no behavior change)
+## Micro-Commits Practice
+
+This project uses **micro-commits** - commit for each complete intent. See **[CONTRIBUTING.md](CONTRIBUTING.md)** for complete guidelines.
+
+**AI-Specific Notes:**
+- Commit after writing each failing test (one intent)
+- Commit after making each test pass (one intent)
+- Commit after each refactoring step (one intent per refactoring)
+- Use commit message to state the single intent
+- 5-20 commits per hour typical
 
 ## TDD Guard Enforcement
 
