@@ -162,5 +162,17 @@ describe('useTodoStore', () => {
 
       expect(saveSpy).toHaveBeenCalledExactlyOnceWith(store.todos.value)
     })
+
+    it('should auto-save when deleting todo', () => {
+      const saveSpy = vi.spyOn(todoStorage, 'saveTodos')
+      const store = useTodoStore()
+      store.addTodo('Buy milk')
+
+      saveSpy.mockClear() // Clear the call from addTodo
+      const todoId = store.todos.value[0]!.id
+      store.deleteTodo(todoId)
+
+      expect(saveSpy).toHaveBeenCalledExactlyOnceWith(store.todos.value)
+    })
   })
 })

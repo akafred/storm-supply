@@ -31,6 +31,7 @@ export function useTodoStore() {
 
   function deleteTodo(id: number) {
     todos.value = todos.value.filter(t => t.id !== id)
+    saveTodos(todos.value)
   }
 
   return {
