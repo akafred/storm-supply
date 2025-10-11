@@ -186,5 +186,24 @@ describe('useTodoStore', () => {
 
       expect(store.todos.value).toEqual(persistedTodos)
     })
+
+    it('should handle storage errors gracefully', () => {
+      // Mock loadTodos to throw error (storage unavailable)
+      vi.spyOn(todoStorage, 'loadTodos').mockImplementation(() => {
+        throw new Error('Storage unavailable')
+      })
+
+      // Store should still initialize with empty array
+      const store = useTodoStore()
+      expect(store.todos.value).toEqual([])
+
+      // Mock saveTodos to throw error
+      vi.spyOn(todoStorage, 'saveTodos').mockImplementation(() => {
+        throw new Error('Quota exceeded')
+      })
+
+      // Operations should not crash, just fail silently
+      expect(() => store.addTodo('Test')).not.toThrow()
+    })
   })
 })

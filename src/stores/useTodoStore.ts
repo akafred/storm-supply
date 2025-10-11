@@ -5,7 +5,13 @@ import { saveTodos, loadTodos } from '../services/todoStorage'
 const MAX_TODO_TEXT_LENGTH = 500
 
 export function useTodoStore() {
-  const todos = ref<Todo[]>(loadTodos())
+  let initialTodos: Todo[] = []
+  try {
+    initialTodos = loadTodos()
+  } catch {
+    // Storage unavailable or error, start with empty array
+  }
+  const todos = ref<Todo[]>(initialTodos)
   let nextId = 1
 
   function addTodo(text: string) {
@@ -18,20 +24,32 @@ export function useTodoStore() {
       text: truncatedText,
       completed: false
     })
-    saveTodos(todos.value)
+    try {
+      saveTodos(todos.value)
+    } catch {
+      // Storage error, silently fail
+    }
   }
 
   function toggleTodo(id: number) {
     const todo = todos.value.find(t => t.id === id)
     if (todo) {
       todo.completed = !todo.completed
-      saveTodos(todos.value)
+      try {
+        saveTodos(todos.value)
+      } catch {
+        // Storage error, silently fail
+      }
     }
   }
 
   function deleteTodo(id: number) {
     todos.value = todos.value.filter(t => t.id !== id)
-    saveTodos(todos.value)
+    try {
+      saveTodos(todos.value)
+    } catch {
+      // Storage error, silently fail
+    }
   }
 
   return {
