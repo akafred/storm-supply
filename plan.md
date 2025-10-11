@@ -24,7 +24,7 @@ Add persistence to the todo app so todos survive page refreshes. Start with an A
 
 ### Integration Tests (Store with Persistence)
 - [x] Should auto-save when adding todo
-- [ ] Should auto-save when toggling todo completion
+- [x] Should auto-save when toggling todo completion
 - [ ] Should auto-save when deleting todo
 - [ ] Should load persisted todos on store initialization
 - [ ] Should handle storage errors gracefully

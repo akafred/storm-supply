@@ -25,6 +25,7 @@ export function useTodoStore() {
     const todo = todos.value.find(t => t.id === id)
     if (todo) {
       todo.completed = !todo.completed
+      saveTodos(todos.value)
     }
   }
 
