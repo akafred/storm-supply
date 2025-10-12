@@ -26,3 +26,8 @@ export function getTodoCount(): number {
   const todos = loadTodos()
   return todos.length
 }
+
+export function getCompletedTodoCount(): number {
+  const todos = loadTodos()
+  return todos.filter(todo => todo.completed).length
+}
