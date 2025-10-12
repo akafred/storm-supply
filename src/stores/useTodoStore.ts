@@ -1,11 +1,31 @@
 import { ref } from 'vue'
 import type { Todo } from '../types/todo'
+import { saveTodos as persistTodos, loadTodos as loadPersistedTodos } from '../services/todoStorage'
 
 const MAX_TODO_TEXT_LENGTH = 500
 
 export function useTodoStore() {
   const todos = ref<Todo[]>([])
   let nextId = 1
+
+  // Initialize by loading from storage
+  try {
+    const loadedTodos = loadPersistedTodos()
+    todos.value = loadedTodos
+    if (loadedTodos.length > 0) {
+      nextId = Math.max(...loadedTodos.map((t: Todo) => t.id)) + 1
+    }
+  } catch {
+    // Storage unavailable or error, start with empty array
+  }
+
+  function saveTodos() {
+    try {
+      persistTodos(todos.value)
+    } catch {
+      // Storage error, silently fail
+    }
+  }
 
   function addTodo(text: string) {
     if (!text.trim()) {
@@ -17,17 +37,20 @@ export function useTodoStore() {
       text: truncatedText,
       completed: false
     })
+    saveTodos()
   }
 
   function toggleTodo(id: number) {
     const todo = todos.value.find(t => t.id === id)
     if (todo) {
       todo.completed = !todo.completed
+      saveTodos()
     }
   }
 
   function deleteTodo(id: number) {
     todos.value = todos.value.filter(t => t.id !== id)
+    saveTodos()
   }
 
   return {

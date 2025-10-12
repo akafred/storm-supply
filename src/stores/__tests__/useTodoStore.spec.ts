@@ -1,5 +1,11 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { useTodoStore } from '../useTodoStore'
+import * as todoStorage from '../../services/todoStorage'
+
+beforeEach(() => {
+  // Clear localStorage before each test
+  localStorage.clear()
+})
 
 describe('useTodoStore', () => {
   it('should initialize with empty list', () => {
@@ -132,5 +138,99 @@ describe('useTodoStore', () => {
     expect(store.todos.value[0]!.completed).toBe(false)
     expect(store.todos.value[1]!.text).toBe('Task 3')
     expect(store.todos.value[2]!.text).toBe('Task 4')
+  })
+
+  it('should persist todos with completion status to localStorage', () => {
+    const store1 = useTodoStore()
+
+    // Add a todo and mark it completed
+    store1.addTodo('Persistent task')
+    const todoId = store1.todos.value[0]!.id
+    store1.toggleTodo(todoId)
+
+    // Create a new store instance (simulating page reload)
+    const store2 = useTodoStore()
+
+    // Verify the todo is restored with completion status
+    expect(store2.todos.value).toHaveLength(1)
+    expect(store2.todos.value[0]!.text).toBe('Persistent task')
+    expect(store2.todos.value[0]!.completed).toBe(true)
+  })
+
+  describe('storage integration', () => {
+    it('should auto-save when adding todo', () => {
+      const saveSpy = vi.spyOn(todoStorage, 'saveTodos')
+      const store = useTodoStore()
+
+      store.addTodo('Buy milk')
+
+      expect(saveSpy).toHaveBeenCalledExactlyOnceWith(store.todos.value)
+      expect(saveSpy).toHaveBeenCalledTimes(1)
+    })
+
+    it('should auto-save when toggling todo completion', () => {
+      const saveSpy = vi.spyOn(todoStorage, 'saveTodos')
+      const store = useTodoStore()
+      store.addTodo('Buy milk')
+
+      // Clear the spy after addTodo call
+      saveSpy.mockClear()
+
+      // Toggle the todo
+      const todoId = store.todos.value[0]!.id
+      store.toggleTodo(todoId)
+
+      expect(saveSpy).toHaveBeenCalledExactlyOnceWith(store.todos.value)
+      expect(saveSpy).toHaveBeenCalledTimes(1)
+    })
+
+    it('should auto-save when deleting todo', () => {
+      const saveSpy = vi.spyOn(todoStorage, 'saveTodos')
+      const store = useTodoStore()
+      store.addTodo('Buy milk')
+
+      // Clear the spy after addTodo call
+      saveSpy.mockClear()
+
+      // Delete the todo
+      const todoId = store.todos.value[0]!.id
+      store.deleteTodo(todoId)
+
+      expect(saveSpy).toHaveBeenCalledExactlyOnceWith(store.todos.value)
+      expect(saveSpy).toHaveBeenCalledTimes(1)
+    })
+
+    it('should load persisted todos on store initialization', () => {
+      const persistedTodos = [
+        { id: 1, text: 'Persisted todo 1', completed: false },
+        { id: 2, text: 'Persisted todo 2', completed: true }
+      ]
+      vi.spyOn(todoStorage, 'loadTodos').mockReturnValue(persistedTodos)
+
+      const store = useTodoStore()
+
+      expect(store.todos.value).toEqual(persistedTodos)
+      expect(store.todos.value).toHaveLength(2)
+    })
+
+    it('should handle storage errors gracefully', () => {
+      // Mock loadTodos to throw error (storage unavailable)
+      vi.spyOn(todoStorage, 'loadTodos').mockImplementation(() => {
+        throw new Error('Storage unavailable')
+      })
+
+      // Store should still initialize with empty array
+      const store = useTodoStore()
+      expect(store.todos.value).toEqual([])
+
+      // Mock saveTodos to throw error (quota exceeded)
+      vi.spyOn(todoStorage, 'saveTodos').mockImplementation(() => {
+        throw new Error('Quota exceeded')
+      })
+
+      // Operations should not crash, just fail silently
+      expect(() => store.addTodo('Test todo')).not.toThrow()
+      expect(store.todos.value).toHaveLength(1) // Todo is added to memory even if save fails
+    })
   })
 })
