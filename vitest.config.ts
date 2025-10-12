@@ -14,6 +14,11 @@ export default mergeConfig(
         'default',
         new VitestReporter(process.cwd()),
       ],
+      coverage: {
+        provider: 'v8',
+        reporter: ['text', 'lcov', 'html'],
+        reportsDirectory: './coverage',
+      },
     },
   }),
 )
