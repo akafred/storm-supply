@@ -52,3 +52,30 @@ test('should persist todos across page reload', async ({ page }) => {
   await expect(todoItems).toHaveCount(1);
   await expect(todoItems.first()).toContainText('Persistent todo');
 })
+
+test('should restore todo completion status after refresh', async ({ page }) => {
+  await page.goto('/');
+
+  // Add a todo
+  const input = page.locator('[data-testid="todo-input"]');
+  await input.fill('Task to complete');
+  await input.press('Enter');
+
+  // Mark todo as completed
+  const todoItems = page.locator('[data-testid="todo-item"]');
+  const todoItem = todoItems.first();
+  const checkbox = todoItem.locator('[data-testid="todo-checkbox"]');
+  await checkbox.check();
+
+  // Verify todo is completed
+  await expect(todoItem).toHaveClass(/completed/);
+
+  // Reload the page
+  await page.reload();
+
+  // Verify todo is still completed after reload
+  const reloadedTodoItem = page.locator('[data-testid="todo-item"]').first();
+  await expect(reloadedTodoItem).toHaveClass(/completed/);
+  const reloadedCheckbox = reloadedTodoItem.locator('[data-testid="todo-checkbox"]');
+  await expect(reloadedCheckbox).toBeChecked();
+})
