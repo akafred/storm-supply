@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest'
-import { saveTodos, loadTodos } from '../todoStorage'
+import { saveTodos, loadTodos, getTodoCount } from '../todoStorage'
 import type { Todo } from '../../types/todo'
 
 describe('todoStorage', () => {
@@ -86,5 +86,20 @@ describe('todoStorage', () => {
     const loaded = loadTodos()
     expect(loaded).toHaveLength(1000)
     expect(loaded[0]!.text).toBe('Todo item 1 with some additional text to make it larger')
+  })
+
+  it('should return the count of todos in storage', () => {
+    // Initially empty
+    expect(getTodoCount()).toBe(0)
+
+    // Add some todos
+    const todos: Todo[] = [
+      { id: 1, text: 'Buy milk', completed: false },
+      { id: 2, text: 'Walk dog', completed: true },
+      { id: 3, text: 'Write code', completed: false }
+    ]
+    saveTodos(todos)
+
+    expect(getTodoCount()).toBe(3)
   })
 })
