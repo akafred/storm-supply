@@ -264,5 +264,20 @@ describe('useTodoStore', () => {
       expect(store.todos.value[1]!.text).toBe('Second')
       expect(store.todos.value[2]!.text).toBe('Third')
     })
+
+    it('should move todo down by one position', () => {
+      const store = useTodoStore()
+      store.addTodo('First')
+      store.addTodo('Second')
+      store.addTodo('Third')
+
+      const secondId = store.todos.value[1]!.id
+
+      store.moveTodoDown(secondId)
+
+      expect(store.todos.value[0]!.text).toBe('First')
+      expect(store.todos.value[1]!.text).toBe('Third')
+      expect(store.todos.value[2]!.text).toBe('Second')
+    })
   })
 })
