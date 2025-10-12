@@ -10,6 +10,11 @@ You will create a TDD plan file (plan.md) based on the provided feature descript
    - Clearly named describing the behavior to test
    - Ordered from simplest to most complex
    - Written as unchecked markdown checkboxes `- [ ]`
+5. Include integration scenarios that test cross-component interactions:
+   - Consider workflows that span multiple operations (e.g., load existing state → modify → verify consistency)
+   - Test data flow between components/layers
+   - Verify state management across different operations
+   - Include scenarios that use previously-created data
 
 ## plan.md Format
 
