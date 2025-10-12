@@ -70,4 +70,21 @@ describe('todoStorage', () => {
     // Verify storage is cleared
     expect(localStorage.getItem('todos')).toBeNull()
   })
+
+  it('should handle very large todo lists', () => {
+    // Create a large list of todos
+    const largeTodoList: Todo[] = Array.from({ length: 1000 }, (_, i) => ({
+      id: i + 1,
+      text: `Todo item ${i + 1} with some additional text to make it larger`,
+      completed: i % 2 === 0
+    }))
+
+    // Should be able to save large list without throwing
+    expect(() => saveTodos(largeTodoList)).not.toThrow()
+
+    // Should be able to load it back
+    const loaded = loadTodos()
+    expect(loaded).toHaveLength(1000)
+    expect(loaded[0]!.text).toBe('Todo item 1 with some additional text to make it larger')
+  })
 })
