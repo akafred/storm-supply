@@ -12,13 +12,13 @@ Add persistence to the todo app so todos survive page refreshes. Start with an A
 - [x] Should persist todos across page reload
 - [x] Should restore todo completion status after refresh
 - [x] Should handle empty storage on first load
-- [ ] Should handle corrupted storage data gracefully
+- [x] Should handle corrupted storage data gracefully
 
 ### Unit Tests (Storage Layer)
 - [ ] Should save todos to storage
 - [ ] Should load todos from storage
 - [ ] Should return empty array when storage is empty
-- [ ] Should handle data parse errors gracefully
+- [x] Should handle data parse errors gracefully
 - [ ] Should clear storage when todos are empty
 - [ ] Should save immediately after todo operations
 

@@ -28,4 +28,12 @@ describe('todoStorage', () => {
     const saved = localStorage.getItem('storm-supply-todos')
     expect(saved).toBe(JSON.stringify(todos))
   })
+
+  it('should handle data parse errors gracefully', () => {
+    localStorage.setItem('storm-supply-todos', 'invalid json data')
+
+    const todos = loadTodos()
+
+    expect(todos).toEqual([])
+  })
 })

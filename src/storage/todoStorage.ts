@@ -7,7 +7,12 @@ export function loadTodos(): Todo[] {
   if (!data) {
     return []
   }
-  return JSON.parse(data)
+  try {
+    return JSON.parse(data)
+  } catch (error) {
+    console.error('Failed to parse todos from localStorage:', error)
+    return []
+  }
 }
 
 export function saveTodos(todos: Todo[]): void {

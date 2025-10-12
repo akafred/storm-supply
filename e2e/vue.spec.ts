@@ -92,3 +92,29 @@ test('should handle empty storage on first load', async ({ page }) => {
   await expect(input).toBeVisible();
   await expect(input).toBeEnabled();
 })
+
+test('should handle corrupted storage data gracefully', async ({ page }) => {
+  // Set corrupted data in localStorage before loading the app
+  await page.addInitScript(() => {
+    localStorage.setItem('storm-supply-todos', 'invalid json data');
+  });
+
+  await page.goto('/');
+
+  // App should load without crashing
+  const todoList = page.locator('[data-testid="todo-list"]');
+  await expect(todoList).toBeVisible();
+
+  // Should display empty list despite corrupted data
+  const todoItems = page.locator('[data-testid="todo-item"]');
+  await expect(todoItems).toHaveCount(0);
+
+  // App should remain functional
+  const input = page.locator('[data-testid="todo-input"]');
+  await input.fill('New todo after corruption');
+  await input.press('Enter');
+
+  // Should be able to add todos normally
+  await expect(todoItems).toHaveCount(1);
+  await expect(todoItems.first()).toContainText('New todo after corruption');
+})
