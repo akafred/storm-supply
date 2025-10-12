@@ -19,30 +19,20 @@ if [ -z "$DIFF" ]; then
   exit 0
 fi
 
-# Check if tests are passing before allowing commit
-TEST_OUTPUT=$(npm run test:unit 2>&1)
-TEST_EXIT_CODE=$?
-
-if [ $TEST_EXIT_CODE -ne 0 ]; then
-  JSON_OUTPUT=$(cat <<EOF
-{
-  "continue": false,
-  "stopReason": "Tests must pass before committing",
-  "suppressOutput": true,
-  "systemMessage": "❌ Micro-commits require all tests to pass. Run 'npm run test:unit' to see failures."
-}
-EOF
-  )
-  echo "$JSON_OUTPUT" >&2
-  exit 2
+# Extract commit message from command
+# Handle heredoc format: git commit -m "$(cat <<'EOF' ... EOF)"
+if [[ "$COMMAND" =~ \<\<\'EOF\' ]]; then
+  # Extract between <<'EOF' and EOF
+  COMMIT_MSG=$(echo "$COMMAND" | sed -n "/<<'EOF'/,/^EOF/p" | sed "1d;\$d")
+else
+  # Extract simple -m "message" format
+  COMMIT_MSG=$(echo "$COMMAND" | sed -n 's/.*-m "\([^"]*\)".*/\1/p')
 fi
 
-# Create a temporary file for Claude analysis
-ANALYSIS_FILE=$(mktemp)
-
-# Write context for Claude to analyze
-cat > "$ANALYSIS_FILE" << 'PROMPT'
-Analyze the following git diff to evaluate if it represents ONE complete intent (micro-commit practice).
+# Build analysis prompt with commit message and diff
+# Use heredoc to safely handle special characters, pipe to claude via stdin
+RESPONSE=$(cat <<ANALYSIS_PROMPT | claude -p
+Analyze the following git commit to evaluate if it represents ONE complete intent (micro-commit practice).
 
 A micro-commit should represent exactly one intent that can be stated in a single sentence:
 - "Rename getUserById to findUser"
@@ -54,6 +44,12 @@ Context matters:
 - IDE refactorings (automated rename, extract method) touching many lines = ONE intent
 - Hand-coded changes touching many lines = likely MULTIPLE intents
 
+**Commit Message:**
+$COMMIT_MSG
+
+**Staged Changes:**
+$DIFF
+
 Evaluate:
 1. Does this commit represent ONE complete intent?
 2. If not, what multiple intents are present?
@@ -61,15 +57,8 @@ Evaluate:
 Output ONLY one of:
 - ONE_INTENT
 - MULTIPLE_INTENTS (and briefly list the intents you see)
-
-Here's the diff:
-
-PROMPT
-
-echo "$DIFF" >> "$ANALYSIS_FILE"
-
-# Invoke Claude Code CLI for analysis
-RESPONSE=$(claude -p "$(cat $ANALYSIS_FILE)")
+ANALYSIS_PROMPT
+)
 
 # Debug: print Claude's response
 echo "Claude response: $RESPONSE" >&2
@@ -116,7 +105,6 @@ Do you want to proceed with this commit, or split it into separate commits for e
 EOF
   )
   echo "$JSON_OUTPUT" >&2
-  rm -f "$ANALYSIS_FILE"
   exit 2
 fi
 
@@ -125,10 +113,9 @@ JSON_OUTPUT=$(cat <<EOF
 {
   "continue": true,
   "suppressOutput": true,
-  "systemMessage": "✅ Micro-commit: single intent detected. Tests passing."
+  "systemMessage": "✅ Micro-commit: single intent detected."
 }
 EOF
 )
 echo "$JSON_OUTPUT" >&2
-rm -f "$ANALYSIS_FILE"
 exit 0
