@@ -1,5 +1,6 @@
-import { describe, it, expect, beforeEach } from 'vitest'
+import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { useTodoStore } from '../useTodoStore'
+import * as todoStorage from '../../services/todoStorage'
 
 beforeEach(() => {
   // Clear localStorage before each test
@@ -154,5 +155,17 @@ describe('useTodoStore', () => {
     expect(store2.todos.value).toHaveLength(1)
     expect(store2.todos.value[0]!.text).toBe('Persistent task')
     expect(store2.todos.value[0]!.completed).toBe(true)
+  })
+
+  describe('storage integration', () => {
+    it('should auto-save when adding todo', () => {
+      const saveSpy = vi.spyOn(todoStorage, 'saveTodos')
+      const store = useTodoStore()
+
+      store.addTodo('Buy milk')
+
+      expect(saveSpy).toHaveBeenCalledWith(store.todos.value)
+      expect(saveSpy).toHaveBeenCalledTimes(1)
+    })
   })
 })
