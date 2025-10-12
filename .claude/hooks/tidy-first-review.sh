@@ -54,6 +54,7 @@ Rules:
 - Bug fixes = BEHAVIORAL
 - Improving comments/docs = STRUCTURAL
 - Adding/modifying tooling/hooks/ai dev infrastructure = STRUCTURAL
+- Helper functions/abstractions = STRUCTURAL (unless they add new behavior)
 
 **Commit Message:**
 $COMMIT_MSG
