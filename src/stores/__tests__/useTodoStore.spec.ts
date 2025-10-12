@@ -229,4 +229,37 @@ describe('useTodoStore', () => {
     const parsed = JSON.parse(saved!)
     expect(parsed).toHaveLength(1000)
   })
+
+  it('should handle special characters in todo text', () => {
+    const store = useTodoStore()
+
+    // Test various special characters
+    const specialChars = [
+      'Todo with "quotes"',
+      "Todo with 'apostrophe'",
+      'Todo with <html> tags',
+      'Todo with emoji 🎉🎊',
+      'Todo with newline\ncharacter',
+      'Todo with unicode: 你好世界',
+      'Todo with symbols: !@#$%^&*()',
+      'Todo with backslash: \\path\\to\\file'
+    ]
+
+    specialChars.forEach(text => store.addTodo(text))
+
+    // Verify all todos are stored correctly
+    expect(store.todos.value).toHaveLength(specialChars.length)
+    specialChars.forEach((text, index) => {
+      expect(store.todos.value[index]!.text).toBe(text)
+    })
+
+    // Verify persistence works with special characters
+    const saved = localStorage.getItem('storm-supply-todos')
+    expect(saved).toBeTruthy()
+    const parsed = JSON.parse(saved!)
+    expect(parsed).toHaveLength(specialChars.length)
+    specialChars.forEach((text, index) => {
+      expect(parsed[index].text).toBe(text)
+    })
+  })
 })
