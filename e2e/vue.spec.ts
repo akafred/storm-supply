@@ -79,3 +79,16 @@ test('should restore todo completion status after refresh', async ({ page }) => 
   const reloadedCheckbox = reloadedTodoItem.locator('[data-testid="todo-checkbox"]');
   await expect(reloadedCheckbox).toBeChecked();
 })
+
+test('should handle empty storage on first load', async ({ page }) => {
+  await page.goto('/');
+
+  // Verify no todos are displayed on first load
+  const todoItems = page.locator('[data-testid="todo-item"]');
+  await expect(todoItems).toHaveCount(0);
+
+  // Verify the app is functional (can add todos)
+  const input = page.locator('[data-testid="todo-input"]');
+  await expect(input).toBeVisible();
+  await expect(input).toBeEnabled();
+})
