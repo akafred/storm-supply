@@ -12,7 +12,7 @@ export default mergeConfig(
       root: fileURLToPath(new URL('./', import.meta.url)),
       reporters: [
         'default',
-        new VitestReporter('/Users/kjetiljd/Projects/akafred/storm-supply'),
+        new VitestReporter(process.cwd()),
       ],
     },
   }),

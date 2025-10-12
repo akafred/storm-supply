@@ -19,12 +19,29 @@ if [ -z "$DIFF" ]; then
   exit 0
 fi
 
-# Create a temporary file for analysis
-ANALYSIS_FILE=$(mktemp)
+# Extract commit message from command (handle both simple and heredoc formats)
+echo "DEBUG: COMMAND=$COMMAND" >&2
+if [[ "$COMMAND" =~ \<\<\'EOF\' ]]; then
+  echo "DEBUG: Detected heredoc format" >&2
+  COMMIT_MSG=$(echo "$COMMAND" | sed -n "/<<'EOF'/,/^EOF/p" | sed "1d;\$d")
+else
+  echo "DEBUG: Detected simple format" >&2
+  # Handle both single and double quotes
+  COMMIT_MSG=$(echo "$COMMAND" | perl -ne '
+    if (/git commit\s+-m\s*"((?:[^"\\]|\\.)*)"/) {
+      my $msg = $1;
+      $msg =~ s/\\"/"/g;
+      print $msg;
+    } elsif (/git commit\s+-m\s*'\''([^'\'']*)'\''/) {
+      print $1;
+    }
+  ')
+fi
+echo "DEBUG: COMMIT_MSG=$COMMIT_MSG" >&2
 
-# Write context for Claude to analyze
-cat > "$ANALYSIS_FILE" << 'PROMPT'
-Analyze the following git diff and determine:
+# Invoke Claude Code CLI for analysis using heredoc piped to stdin
+RESPONSE=$(cat <<ANALYSIS_PROMPT | claude -p
+Analyze the following git commit and determine:
 
 1. Are the changes STRUCTURAL (refactoring, renaming, reorganizing, documentation) or BEHAVIORAL (new features, bug fixes, logic changes)?
 2. Are they PURE (all one type) or MIXED (both types)?
@@ -36,22 +53,20 @@ Rules:
 - Extracting functions = STRUCTURAL
 - Bug fixes = BEHAVIORAL
 - Improving comments/docs = STRUCTURAL
+- Adding/modifying tooling/hooks/ai dev infrastructure = STRUCTURAL
+
+**Commit Message:**
+$COMMIT_MSG
+
+**Staged Changes:**
+$DIFF
 
 Output ONLY one of:
 - STRUCTURAL
 - BEHAVIORAL
 - MIXED
-
-Here's the diff:
-
-PROMPT
-
-echo "$DIFF" >> "$ANALYSIS_FILE"
-
-# Invoke Claude Code CLI for analysis and capture result in a variable
-# E.g claude -p "explain this function"
-
-RESPONSE=$(claude -p "$(cat $ANALYSIS_FILE)")
+ANALYSIS_PROMPT
+)
 
 # Debug: print Claude's response
 echo "Claude response: $RESPONSE"
@@ -82,9 +97,6 @@ if [ "$CHANGE_TYPE" = "UNKNOWN" ]; then
   fi
 fi
 
-# Extract commit message from command (handle escaped quotes)
-COMMIT_MSG=$(echo "$COMMAND" | sed -n 's/.*-m[[:space:]]*["\x27]\([^"]*\)["\x27].*/\1/p' | sed 's/\\"/"/g')
-
 # Check prefix
 HAS_TIDY=$(echo "$COMMIT_MSG" | grep -c "^\[TIDY\]" || true)
 HAS_BEHAVIOR=$(echo "$COMMIT_MSG" | grep -c "^\[BEHAVIOR\]" || true)
@@ -94,14 +106,20 @@ if [ "$CHANGE_TYPE" = "STRUCTURAL" ] && [ "$HAS_TIDY" -eq 0 ]; then
   JSON_OUTPUT=$(cat <<EOF
 {
   "continue": false,
-  "stopReason": "Structural changes must use [TIDY] prefix",
   "suppressOutput": true,
-  "systemMessage": "❌ Structural changes must use [TIDY] prefix. This commit contains structural changes (refactoring, renaming) but the commit message doesn't start with [TIDY]. Please update the commit message."
+  "hookSpecificOutput": {
+    "hookEventName": "PreToolUse",
+    "permissionDecision": "ask",
+    "permissionDecisionReason": "⚠️  This commit contains STRUCTURAL changes (refactoring, renaming, documentation) but the commit message doesn't start with [TIDY].
+
+Structural changes should use the [TIDY] prefix to separate them from behavioral changes.
+
+Do you want to proceed with this commit message, or update it to use [TIDY]?"
+  }
 }
 EOF
   )
   echo "$JSON_OUTPUT" >&2
-  rm -f "$ANALYSIS_FILE"
   exit 2
 fi
 
@@ -109,14 +127,20 @@ if [ "$CHANGE_TYPE" = "BEHAVIORAL" ] && [ "$HAS_BEHAVIOR" -eq 0 ]; then
   JSON_OUTPUT=$(cat <<EOF
 {
   "continue": false,
-  "stopReason": "Behavioral changes must use [BEHAVIOR] prefix",
   "suppressOutput": true,
-  "systemMessage": "❌ Behavioral changes must use [BEHAVIOR] prefix. This commit contains behavioral changes (new features, tests, bug fixes) but the commit message doesn't start with [BEHAVIOR]. Please update the commit message."
+  "hookSpecificOutput": {
+    "hookEventName": "PreToolUse",
+    "permissionDecision": "ask",
+    "permissionDecisionReason": "⚠️  This commit contains BEHAVIORAL changes (new features, tests, bug fixes) but the commit message doesn't start with [BEHAVIOR].
+
+Behavioral changes should use the [BEHAVIOR] prefix to separate them from structural changes.
+
+Do you want to proceed with this commit message, or update it to use [BEHAVIOR]?"
+  }
 }
 EOF
   )
   echo "$JSON_OUTPUT" >&2
-  rm -f "$ANALYSIS_FILE"
   exit 2
 fi
 
@@ -130,5 +154,4 @@ JSON_OUTPUT=$(cat <<EOF
 EOF
 )
 echo "$JSON_OUTPUT" >&2
-rm -f "$ANALYSIS_FILE"
 exit 0

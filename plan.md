@@ -1,0 +1,44 @@
+# TDD Plan: Add Persistence to Todo App
+
+## Feature Description
+Add persistence to the todo app so todos survive page refreshes. Start with an ADR to document the storage mechanism decision, then update e2e tests to verify persistence, and finally implement the persistence layer.
+
+## Test Checklist
+
+### Documentation
+- [ ] Write ADR for persistence storage mechanism decision
+
+### E2E Tests (Acceptance Criteria)
+- [ ] Should persist todos across page reload
+- [ ] Should restore todo completion status after refresh
+- [ ] Should handle empty storage on first load
+- [ ] Should handle corrupted storage data gracefully
+
+### Unit Tests (Storage Layer)
+- [ ] Should save todos to storage
+- [ ] Should load todos from storage
+- [ ] Should return empty array when storage is empty
+- [ ] Should handle data parse errors gracefully
+- [ ] Should clear storage when todos are empty
+- [ ] Should save immediately after todo operations
+
+### Integration Tests (Store with Persistence)
+- [ ] Should auto-save when adding todo
+- [ ] Should auto-save when toggling todo completion
+- [ ] Should auto-save when deleting todo
+- [ ] Should load persisted todos on store initialization
+- [ ] Should handle storage errors gracefully
+
+### Edge Cases
+- [ ] Should handle very large todo lists
+- [ ] Should handle special characters in todo text
+- [ ] Should handle concurrent tab updates
+- [ ] Should migrate old data format if needed
+
+## Notes
+- ADR will decide between localStorage, IndexedDB, or other options
+- Storage mechanism considerations: simplicity, browser support, size limits, performance
+- Need to handle serialization/deserialization errors
+- Consider debouncing saves if performance becomes an issue
+- May need migration strategy if data format changes
+- Test in private/incognito mode for clean slate testing

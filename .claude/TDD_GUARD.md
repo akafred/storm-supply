@@ -67,7 +67,7 @@ The TDD Guard reporter is configured in `vitest.config.ts` with the project root
 ```typescript
 reporters: [
   'default',
-  new VitestReporter('/Users/kjetiljd/Projects/akafred/storm-supply'),
+  new VitestReporter(process.cwd()),
 ]
 ```
 
