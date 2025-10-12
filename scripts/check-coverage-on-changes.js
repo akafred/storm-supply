@@ -214,6 +214,7 @@ function shouldSkipFile(filePath) {
     /\/learning\//,
     /\.claude\//,
     /\/scripts\//,
+    /^scripts\//,
   ];
 
   return skipPatterns.some(pattern => pattern.test(filePath));
