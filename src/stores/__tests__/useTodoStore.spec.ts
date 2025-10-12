@@ -233,4 +233,21 @@ describe('useTodoStore', () => {
       expect(store.todos.value).toHaveLength(1) // Todo is added to memory even if save fails
     })
   })
+
+  describe('todo reordering', () => {
+    it('should move todo up by one position', () => {
+      const store = useTodoStore()
+      store.addTodo('First')
+      store.addTodo('Second')
+      store.addTodo('Third')
+
+      const secondId = store.todos.value[1]!.id
+
+      store.moveTodoUp(secondId)
+
+      expect(store.todos.value[0]!.text).toBe('Second')
+      expect(store.todos.value[1]!.text).toBe('First')
+      expect(store.todos.value[2]!.text).toBe('Third')
+    })
+  })
 })
