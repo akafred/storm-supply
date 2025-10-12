@@ -9,14 +9,22 @@ export function useTodoStore() {
   let nextId = 1
 
   // Initialize by loading from storage
-  const loadedTodos = loadPersistedTodos()
-  todos.value = loadedTodos
-  if (loadedTodos.length > 0) {
-    nextId = Math.max(...loadedTodos.map((t: Todo) => t.id)) + 1
+  try {
+    const loadedTodos = loadPersistedTodos()
+    todos.value = loadedTodos
+    if (loadedTodos.length > 0) {
+      nextId = Math.max(...loadedTodos.map((t: Todo) => t.id)) + 1
+    }
+  } catch {
+    // Storage unavailable or error, start with empty array
   }
 
   function saveTodos() {
-    persistTodos(todos.value)
+    try {
+      persistTodos(todos.value)
+    } catch {
+      // Storage error, silently fail
+    }
   }
 
   function addTodo(text: string) {
