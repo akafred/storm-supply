@@ -19,12 +19,16 @@ if [ -z "$DIFF" ]; then
   exit 0
 fi
 
-# Create a temporary file for analysis
-ANALYSIS_FILE=$(mktemp)
+# Extract commit message from command (handle both simple and heredoc formats)
+if [[ "$COMMAND" =~ \<\<\'EOF\' ]]; then
+  COMMIT_MSG=$(echo "$COMMAND" | sed -n "/<<'EOF'/,/^EOF/p" | sed "1d;\$d")
+else
+  COMMIT_MSG=$(echo "$COMMAND" | sed -n 's/.*-m[[:space:]]*["\x27]\([^"]*\)["\x27].*/\1/p' | sed 's/\\"/"/g')
+fi
 
-# Write context for Claude to analyze
-cat > "$ANALYSIS_FILE" << 'PROMPT'
-Analyze the following git diff and determine:
+# Invoke Claude Code CLI for analysis using heredoc piped to stdin
+RESPONSE=$(cat <<ANALYSIS_PROMPT | claude -p
+Analyze the following git commit and determine:
 
 1. Are the changes STRUCTURAL (refactoring, renaming, reorganizing, documentation) or BEHAVIORAL (new features, bug fixes, logic changes)?
 2. Are they PURE (all one type) or MIXED (both types)?
@@ -38,21 +42,18 @@ Rules:
 - Improving comments/docs = STRUCTURAL
 - Adding/modifying tooling/hooks/ai dev infrastructure = STRUCTURAL
 
+**Commit Message:**
+$COMMIT_MSG
+
+**Staged Changes:**
+$DIFF
+
 Output ONLY one of:
 - STRUCTURAL
 - BEHAVIORAL
 - MIXED
-
-Here's the diff:
-
-PROMPT
-
-echo "$DIFF" >> "$ANALYSIS_FILE"
-
-# Invoke Claude Code CLI for analysis and capture result in a variable
-# E.g claude -p "explain this function"
-
-RESPONSE=$(claude -p "$(cat $ANALYSIS_FILE)")
+ANALYSIS_PROMPT
+)
 
 # Debug: print Claude's response
 echo "Claude response: $RESPONSE"
@@ -83,9 +84,6 @@ if [ "$CHANGE_TYPE" = "UNKNOWN" ]; then
   fi
 fi
 
-# Extract commit message from command (handle escaped quotes)
-COMMIT_MSG=$(echo "$COMMAND" | sed -n 's/.*-m[[:space:]]*["\x27]\([^"]*\)["\x27].*/\1/p' | sed 's/\\"/"/g')
-
 # Check prefix
 HAS_TIDY=$(echo "$COMMIT_MSG" | grep -c "^\[TIDY\]" || true)
 HAS_BEHAVIOR=$(echo "$COMMIT_MSG" | grep -c "^\[BEHAVIOR\]" || true)
@@ -109,7 +107,6 @@ Do you want to proceed with this commit message, or update it to use [TIDY]?"
 EOF
   )
   echo "$JSON_OUTPUT" >&2
-  rm -f "$ANALYSIS_FILE"
   exit 2
 fi
 
@@ -131,7 +128,6 @@ Do you want to proceed with this commit message, or update it to use [BEHAVIOR]?
 EOF
   )
   echo "$JSON_OUTPUT" >&2
-  rm -f "$ANALYSIS_FILE"
   exit 2
 fi
 
@@ -145,5 +141,4 @@ JSON_OUTPUT=$(cat <<EOF
 EOF
 )
 echo "$JSON_OUTPUT" >&2
-rm -f "$ANALYSIS_FILE"
 exit 0
