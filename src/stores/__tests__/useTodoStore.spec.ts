@@ -164,7 +164,7 @@ describe('useTodoStore', () => {
 
       store.addTodo('Buy milk')
 
-      expect(saveSpy).toHaveBeenCalledWith(store.todos.value)
+      expect(saveSpy).toHaveBeenCalledExactlyOnceWith(store.todos.value)
       expect(saveSpy).toHaveBeenCalledTimes(1)
     })
 
@@ -180,7 +180,7 @@ describe('useTodoStore', () => {
       const todoId = store.todos.value[0]!.id
       store.toggleTodo(todoId)
 
-      expect(saveSpy).toHaveBeenCalledWith(store.todos.value)
+      expect(saveSpy).toHaveBeenCalledExactlyOnceWith(store.todos.value)
       expect(saveSpy).toHaveBeenCalledTimes(1)
     })
 
@@ -196,7 +196,7 @@ describe('useTodoStore', () => {
       const todoId = store.todos.value[0]!.id
       store.deleteTodo(todoId)
 
-      expect(saveSpy).toHaveBeenCalledWith(store.todos.value)
+      expect(saveSpy).toHaveBeenCalledExactlyOnceWith(store.todos.value)
       expect(saveSpy).toHaveBeenCalledTimes(1)
     })
 
