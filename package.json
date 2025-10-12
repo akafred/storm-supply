@@ -12,12 +12,18 @@
     "preview": "vite preview",
     "test:unit": "vitest",
     "test:e2e": "playwright test",
+    "test:coverage": "vitest run --coverage",
     "build-only": "vite build",
     "type-check": "vue-tsc --build",
     "lint": "eslint . --fix",
-    "format": "prettier --write src/"
+    "format": "prettier --write src/",
+    "check-coverage": "node scripts/check-coverage-on-changes.js",
+    "check-coverage:verbose": "node scripts/check-coverage-on-changes.js --verbose",
+    "check-coverage:strict": "node scripts/check-coverage-on-changes.js --threshold 100"
   },
   "dependencies": {
+    "parse-diff": "^0.11.1",
+    "parse-lcov": "^1.0.4",
     "vue": "^3.5.22"
   },
   "devDependencies": {

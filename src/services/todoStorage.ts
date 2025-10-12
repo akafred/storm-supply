@@ -21,3 +21,12 @@ export function loadTodos(): Todo[] {
     return []
   }
 }
+
+export function clearAllTodos(): void {
+  localStorage.removeItem(STORAGE_KEY)
+}
+
+export function getTodoCount(): number {
+  const todos = loadTodos()
+  return todos.length
+}
