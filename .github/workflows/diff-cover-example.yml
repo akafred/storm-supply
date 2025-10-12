@@ -1,0 +1,71 @@
+name: Test Coverage Check
+
+on:
+  pull_request:
+    branches: [ main, develop ]
+  push:
+    branches: [ main, develop ]
+
+jobs:
+  coverage-check:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0  # Fetch full history for diff-cover
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+        cache: 'npm'
+
+    - name: Setup Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+
+    - name: Install dependencies
+      run: npm ci
+
+    - name: Install diff-cover
+      run: pip install diff-cover
+
+    - name: Run tests with coverage
+      run: npm run test:unit:coverage
+
+    - name: Check diff coverage
+      run: |
+        diff-cover coverage/lcov.info \
+          --compare-branch=origin/main \
+          --fail-under=80 \
+          --format html:diff-coverage.html
+
+    - name: Upload coverage report
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: diff-coverage-report
+        path: diff-coverage.html
+
+    - name: Comment PR with coverage
+      if: github.event_name == 'pull_request'
+      uses: actions/github-script@v7
+      with:
+        script: |
+          const fs = require('fs');
+          const { execSync } = require('child_process');
+
+          // Generate markdown report
+          execSync('diff-cover coverage/lcov.info --compare-branch=origin/main --format markdown:coverage.md');
+          const report = fs.readFileSync('coverage.md', 'utf8');
+
+          // Post as PR comment
+          github.rest.issues.createComment({
+            issue_number: context.issue.number,
+            owner: context.repo.owner,
+            repo: context.repo.repo,
+            body: `## 📊 Diff Coverage Report\n\n${report}\n\n[View detailed HTML report](${context.payload.pull_request.html_url}/files)`
+          });
