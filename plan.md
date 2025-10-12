@@ -30,7 +30,7 @@ Add persistence to the todo app so todos survive page refreshes. Start with an A
 - [x] Should handle storage errors gracefully
 
 ### Edge Cases
-- [ ] Should handle very large todo lists
+- [x] Should handle very large todo lists
 - [ ] Should handle special characters in todo text
 - [ ] Should handle concurrent tab updates
 - [ ] Should migrate old data format if needed

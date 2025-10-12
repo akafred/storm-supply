@@ -209,4 +209,24 @@ describe('useTodoStore', () => {
     // Restore original localStorage
     localStorage.setItem = originalSetItem
   })
+
+  it('should handle very large todo lists', () => {
+    const store = useTodoStore()
+
+    // Add 1000 todos
+    for (let i = 1; i <= 1000; i++) {
+      store.addTodo(`Todo ${i}`)
+    }
+
+    // Verify all todos are stored
+    expect(store.todos.value).toHaveLength(1000)
+    expect(store.todos.value[0]!.text).toBe('Todo 1')
+    expect(store.todos.value[999]!.text).toBe('Todo 1000')
+
+    // Verify persistence works with large list
+    const saved = localStorage.getItem('storm-supply-todos')
+    expect(saved).toBeTruthy()
+    const parsed = JSON.parse(saved!)
+    expect(parsed).toHaveLength(1000)
+  })
 })
