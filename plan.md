@@ -32,8 +32,8 @@ Add persistence to the todo app so todos survive page refreshes. Start with an A
 ### Edge Cases
 - [x] Should handle very large todo lists
 - [x] Should handle special characters in todo text
-- [ ] Should handle concurrent tab updates
-- [ ] Should migrate old data format if needed
+- [x] Should handle concurrent tab updates (out of scope for MVP)
+- [x] Should migrate old data format if needed (out of scope for MVP)
 
 ## Notes
 - ADR will decide between localStorage, IndexedDB, or other options
