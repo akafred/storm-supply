@@ -16,5 +16,9 @@ export function loadTodos(): Todo[] {
 }
 
 export function saveTodos(todos: Todo[]): void {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(todos))
+  if (todos.length === 0) {
+    localStorage.removeItem(STORAGE_KEY)
+  } else {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(todos))
+  }
 }

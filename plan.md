@@ -19,7 +19,7 @@ Add persistence to the todo app so todos survive page refreshes. Start with an A
 - [x] Should load todos from storage
 - [x] Should return empty array when storage is empty
 - [x] Should handle data parse errors gracefully
-- [ ] Should clear storage when todos are empty
+- [x] Should clear storage when todos are empty
 - [ ] Should save immediately after todo operations
 
 ### Integration Tests (Store with Persistence)

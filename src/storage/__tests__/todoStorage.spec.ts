@@ -42,4 +42,16 @@ describe('todoStorage', () => {
 
     expect(todos).toEqual([])
   })
+
+  it('should clear storage when todos are empty', () => {
+    // First save some todos
+    saveTodos([{ id: 1, text: 'Test todo', completed: false }])
+    expect(localStorage.getItem('storm-supply-todos')).not.toBeNull()
+
+    // Then save empty array
+    saveTodos([])
+
+    // Storage should be cleared
+    expect(localStorage.getItem('storm-supply-todos')).toBeNull()
+  })
 })
