@@ -206,4 +206,40 @@ describe('useTodoStore', () => {
       expect(() => store.addTodo('Test')).not.toThrow()
     })
   })
+
+  describe('ID uniqueness after loading from storage', () => {
+    it('should assign unique IDs when adding todos after loading existing todos', () => {
+      // Arrange: Mock loadTodos to return existing todos (simulating loaded state)
+      const existingTodos = [
+        { id: 1, text: 'Existing todo 1', completed: false },
+        { id: 2, text: 'Existing todo 2', completed: true },
+      ]
+      vi.spyOn(todoStorage, 'loadTodos').mockReturnValue(existingTodos)
+      vi.spyOn(todoStorage, 'saveTodos').mockImplementation(() => {})
+
+      // Act: Initialize store (loads existing todos) and add new todo
+      const store = useTodoStore()
+
+      // Verify loaded todos
+      expect(store.todos.value).toHaveLength(2)
+      expect(store.todos.value[0]!.id).toBe(1)
+      expect(store.todos.value[1]!.id).toBe(2)
+
+      // Add new todo
+      store.addTodo('New todo after load')
+
+      // Assert: New todo should have ID 3, not 1 (collision)
+      expect(store.todos.value).toHaveLength(3)
+      const newTodo = store.todos.value[2]!
+
+      // THIS ASSERTION WILL FAIL WITH AGENT 2'S CODE
+      // Agent 2's bug: nextId is always 1, so newTodo.id will be 1 (collision!)
+      expect(newTodo.id).toBe(3)
+
+      // Verify no duplicate IDs
+      const ids = store.todos.value.map(t => t.id)
+      const uniqueIds = new Set(ids)
+      expect(uniqueIds.size).toBe(ids.length)
+    })
+  })
 })
