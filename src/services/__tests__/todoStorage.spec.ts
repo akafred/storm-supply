@@ -53,4 +53,21 @@ describe('todoStorage', () => {
     // Should return empty array instead of throwing
     expect(loaded).toEqual([])
   })
+
+  it('should clear storage when todos are empty', () => {
+    // Pre-populate storage with data
+    const todos: Todo[] = [
+      { id: 1, text: 'Buy milk', completed: false }
+    ]
+    saveTodos(todos)
+
+    // Verify data is stored
+    expect(localStorage.getItem('todos')).toBeTruthy()
+
+    // Save empty array
+    saveTodos([])
+
+    // Verify storage is cleared
+    expect(localStorage.getItem('todos')).toBeNull()
+  })
 })
