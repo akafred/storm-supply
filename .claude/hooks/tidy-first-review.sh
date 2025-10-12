@@ -20,12 +20,9 @@ if [ -z "$DIFF" ]; then
 fi
 
 # Extract commit message from command (handle both simple and heredoc formats)
-echo "DEBUG: COMMAND=$COMMAND" >&2
 if [[ "$COMMAND" =~ \<\<\'EOF\' ]]; then
-  echo "DEBUG: Detected heredoc format" >&2
   COMMIT_MSG=$(echo "$COMMAND" | sed -n "/<<'EOF'/,/^EOF/p" | sed "1d;\$d")
 else
-  echo "DEBUG: Detected simple format" >&2
   # Handle both single and double quotes
   COMMIT_MSG=$(echo "$COMMAND" | perl -ne '
     if (/git commit\s+-m\s*"((?:[^"\\]|\\.)*)"/) {
@@ -37,7 +34,6 @@ else
     }
   ')
 fi
-echo "DEBUG: COMMIT_MSG=$COMMIT_MSG" >&2
 
 # Invoke Claude Code CLI for analysis using heredoc piped to stdin
 RESPONSE=$(cat <<ANALYSIS_PROMPT | claude -p
