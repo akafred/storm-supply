@@ -60,6 +60,12 @@ npm install
 npm run dev
 ```
 
+To run on a specific port:
+
+```sh
+npm run dev -- --port 3000
+```
+
 ### Type-Check, Compile and Minify for Production
 
 ```sh
