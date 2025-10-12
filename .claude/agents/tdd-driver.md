@@ -34,9 +34,18 @@ Invoke the `/go` slash command using the SlashCommand tool to execute each TDD c
 1. **RED Phase**: Write ONE failing test for next unchecked item in plan.md
 2. **GREEN Phase**: Implement MINIMAL code to make test pass
 3. **MARK COMPLETE & COMMIT**: Update plan.md to check off the test, then stage and commit with `[BEHAVIOR]` prefix
-4. **REFACTOR**: Ask if refactoring needed
-   - If yes, make structural improvements and commit with `[TIDY]` prefix
-   - If no, proceed to next test
+4. **REFACTOR**: Consider structural improvements
+   - Check test coverage if implementation code changed: `npm run test:unit -- --coverage`
+   - Look for refactoring opportunities:
+     * Extract helper functions for DRY code
+     * Improve naming clarity
+     * Reduce duplication
+     * Simplify complex logic
+   - If refactoring needed:
+     * Make ONE structural change at a time
+     * Run tests after each change to ensure behavior unchanged
+     * Commit with `[TIDY]` prefix describing the structural improvement
+   - If no refactoring needed, proceed to next test
 
 **Important**: You must use the SlashCommand tool to invoke `/go` for each cycle. Do not manually implement the steps.
 

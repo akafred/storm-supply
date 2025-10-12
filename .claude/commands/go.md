@@ -36,10 +36,15 @@ Execute these steps in order:
 ### 6. REFACTOR Phase - Ask About Structural Improvements
 - Ask user: "Do you want to refactor now?"
 - If yes:
-  - Identify duplication, unclear naming, or structural issues
+  - Check test coverage if implementation code changed: `npm run test:unit -- --coverage`
+  - Look for refactoring opportunities:
+    * Extract helper functions for DRY code
+    * Improve naming clarity
+    * Reduce duplication
+    * Simplify complex logic
   - Make ONE structural change at a time
   - Run tests after each change to ensure behavior unchanged
-  - If changes made, commit with `[TIDY]` prefix
+  - Commit with `[TIDY]` prefix
   - Example: `[TIDY] Extract cart item validation to helper function`
 - If no: skip to next step
 
