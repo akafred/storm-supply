@@ -35,4 +35,12 @@ describe('todoStorage', () => {
 
     expect(loaded).toEqual(todos)
   })
+
+  it('should return empty array when storage is empty', () => {
+    // localStorage is already cleared in beforeEach
+    const loaded = loadTodos()
+
+    expect(loaded).toEqual([])
+    expect(loaded).toHaveLength(0)
+  })
 })
