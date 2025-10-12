@@ -29,6 +29,12 @@ describe('todoStorage', () => {
     expect(saved).toBe(JSON.stringify(todos))
   })
 
+  it('should return empty array when storage is empty', () => {
+    const todos = loadTodos()
+
+    expect(todos).toEqual([])
+  })
+
   it('should handle data parse errors gracefully', () => {
     localStorage.setItem('storm-supply-todos', 'invalid json data')
 
