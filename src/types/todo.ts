@@ -3,3 +3,11 @@ export interface Todo {
   text: string
   completed: boolean
 }
+
+export function createTodo(id: number, text: string): Todo {
+  return {
+    id,
+    text,
+    completed: false,
+  }
+}
