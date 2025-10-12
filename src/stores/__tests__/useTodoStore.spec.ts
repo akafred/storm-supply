@@ -167,5 +167,21 @@ describe('useTodoStore', () => {
       expect(saveSpy).toHaveBeenCalledWith(store.todos.value)
       expect(saveSpy).toHaveBeenCalledTimes(1)
     })
+
+    it('should auto-save when toggling todo completion', () => {
+      const saveSpy = vi.spyOn(todoStorage, 'saveTodos')
+      const store = useTodoStore()
+      store.addTodo('Buy milk')
+
+      // Clear the spy after addTodo call
+      saveSpy.mockClear()
+
+      // Toggle the todo
+      const todoId = store.todos.value[0]!.id
+      store.toggleTodo(todoId)
+
+      expect(saveSpy).toHaveBeenCalledWith(store.todos.value)
+      expect(saveSpy).toHaveBeenCalledTimes(1)
+    })
   })
 })
