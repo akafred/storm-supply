@@ -189,4 +189,24 @@ describe('useTodoStore', () => {
     expect(store.todos.value[1]!.text).toBe('Task 3')
     expect(store.todos.value[2]!.text).toBe('Task 4')
   })
+
+  it('should handle storage errors gracefully', () => {
+    const store = useTodoStore()
+
+    // Mock localStorage.setItem to throw an error
+    const originalSetItem = localStorage.setItem
+    localStorage.setItem = () => {
+      throw new Error('QuotaExceededError')
+    }
+
+    // Adding a todo should not crash even if storage fails
+    expect(() => store.addTodo('Test todo')).not.toThrow()
+
+    // Todo should still be added to in-memory state
+    expect(store.todos.value).toHaveLength(1)
+    expect(store.todos.value[0]!.text).toBe('Test todo')
+
+    // Restore original localStorage
+    localStorage.setItem = originalSetItem
+  })
 })
