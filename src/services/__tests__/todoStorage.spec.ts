@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest'
-import { saveTodos } from '../todoStorage'
+import { saveTodos, loadTodos } from '../todoStorage'
 import type { Todo } from '../../types/todo'
 
 describe('todoStorage', () => {
@@ -20,5 +20,19 @@ describe('todoStorage', () => {
 
     const parsed = JSON.parse(stored!)
     expect(parsed).toEqual(todos)
+  })
+
+  it('should load todos from storage', () => {
+    const todos: Todo[] = [
+      { id: 1, text: 'Buy milk', completed: false },
+      { id: 2, text: 'Walk dog', completed: true }
+    ]
+
+    // Pre-populate storage
+    localStorage.setItem('todos', JSON.stringify(todos))
+
+    const loaded = loadTodos()
+
+    expect(loaded).toEqual(todos)
   })
 })
