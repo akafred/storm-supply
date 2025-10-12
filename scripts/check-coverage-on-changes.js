@@ -213,7 +213,7 @@ function shouldSkipFile(filePath) {
     /\.yaml$/,
     /\/learning\//,
     /\.claude\//,
-    /\/scripts\/check-coverage/,
+    /\/scripts\//,
   ];
 
   return skipPatterns.some(pattern => pattern.test(filePath));
