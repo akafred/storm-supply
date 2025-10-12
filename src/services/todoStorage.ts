@@ -21,3 +21,8 @@ export function loadTodos(): Todo[] {
     return []
   }
 }
+
+export function getTodoCount(): number {
+  const todos = loadTodos()
+  return todos.length
+}

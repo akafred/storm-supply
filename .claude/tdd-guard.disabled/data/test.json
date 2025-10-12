@@ -1,0 +1,52 @@
+{
+  "testModules": [
+    {
+      "moduleId": "/Users/kjetiljd/Projects/akafred/storm-supply-wt2/diff-cover-solution/src/services/__tests__/todoStorage.spec.ts",
+      "tests": [
+        {
+          "name": "should save todos to storage",
+          "fullName": "todoStorage > should save todos to storage",
+          "state": "passed"
+        },
+        {
+          "name": "should load todos from storage",
+          "fullName": "todoStorage > should load todos from storage",
+          "state": "passed"
+        },
+        {
+          "name": "should return empty array when storage is empty",
+          "fullName": "todoStorage > should return empty array when storage is empty",
+          "state": "passed"
+        },
+        {
+          "name": "should handle data parse errors gracefully",
+          "fullName": "todoStorage > should handle data parse errors gracefully",
+          "state": "passed"
+        },
+        {
+          "name": "should clear storage when todos are empty",
+          "fullName": "todoStorage > should clear storage when todos are empty",
+          "state": "passed"
+        },
+        {
+          "name": "should handle very large todo lists",
+          "fullName": "todoStorage > should handle very large todo lists",
+          "state": "passed"
+        },
+        {
+          "name": "should return the count of todos in storage",
+          "fullName": "todoStorage > should return the count of todos in storage",
+          "state": "failed",
+          "errors": [
+            {
+              "message": "(0 , getTodoCount) is not a function",
+              "stack": "TypeError: (0 , getTodoCount) is not a function\n    at /Users/kjetiljd/Projects/akafred/storm-supply-wt2/diff-cover-solution/src/services/__tests__/todoStorage.spec.ts:93:12\n    at file:///Users/kjetiljd/Projects/akafred/storm-supply-wt2/diff-cover-solution/node_modules/@vitest/runner/dist/chunk-hooks.js:155:11\n    at file:///Users/kjetiljd/Projects/akafred/storm-supply-wt2/diff-cover-solution/node_modules/@vitest/runner/dist/chunk-hooks.js:752:26\n    at file:///Users/kjetiljd/Projects/akafred/storm-supply-wt2/diff-cover-solution/node_modules/@vitest/runner/dist/chunk-hooks.js:1897:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///Users/kjetiljd/Projects/akafred/storm-supply-wt2/diff-cover-solution/node_modules/@vitest/runner/dist/chunk-hooks.js:1863:10)\n    at runTest (file:///Users/kjetiljd/Projects/akafred/storm-supply-wt2/diff-cover-solution/node_modules/@vitest/runner/dist/chunk-hooks.js:1574:12)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at runSuite (file:///Users/kjetiljd/Projects/akafred/storm-supply-wt2/diff-cover-solution/node_modules/@vitest/runner/dist/chunk-hooks.js:1729:8)\n    at runSuite (file:///Users/kjetiljd/Projects/akafred/storm-supply-wt2/diff-cover-solution/node_modules/@vitest/runner/dist/chunk-hooks.js:1729:8)"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "unhandledErrors": [],
+  "reason": "failed"
+}
