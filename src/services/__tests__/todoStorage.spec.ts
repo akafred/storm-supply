@@ -43,4 +43,14 @@ describe('todoStorage', () => {
     expect(loaded).toEqual([])
     expect(loaded).toHaveLength(0)
   })
+
+  it('should handle data parse errors gracefully', () => {
+    // Set invalid JSON in storage
+    localStorage.setItem('todos', 'invalid JSON data {[')
+
+    const loaded = loadTodos()
+
+    // Should return empty array instead of throwing
+    expect(loaded).toEqual([])
+  })
 })

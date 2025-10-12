@@ -11,5 +11,9 @@ export function loadTodos(): Todo[] {
   if (!stored) {
     return []
   }
-  return JSON.parse(stored)
+  try {
+    return JSON.parse(stored)
+  } catch {
+    return []
+  }
 }
