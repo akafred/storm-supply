@@ -19,6 +19,14 @@ if [ -z "$DIFF" ]; then
   exit 0
 fi
 
+# Check if this affects implementation code (not just tests)
+HAS_IMPL_CHANGES=$(echo "$DIFF" | grep -v "\.spec\.ts\|\.test\.ts" | grep -c "^+.*function\|^+.*const.*=\|^+.*export" || true)
+
+# If implementation code changed, suggest running coverage
+if [ "$HAS_IMPL_CHANGES" -gt 0 ]; then
+  echo "💡 Tip: Implementation code changed. Consider running 'npm run test:unit -- --coverage' to check coverage." >&2
+fi
+
 # Extract commit message from command
 # Handle heredoc format: git commit -m "$(cat <<'EOF' ... EOF)"
 echo "DEBUG: COMMAND=$COMMAND" >&2
