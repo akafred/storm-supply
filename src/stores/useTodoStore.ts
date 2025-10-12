@@ -3,7 +3,6 @@ import type { Todo } from '../types/todo'
 import { saveTodos as persistTodos, loadTodos as loadPersistedTodos } from '../services/todoStorage'
 
 const MAX_TODO_TEXT_LENGTH = 500
-const STORAGE_KEY = 'todos'
 
 export function useTodoStore() {
   const todos = ref<Todo[]>([])
