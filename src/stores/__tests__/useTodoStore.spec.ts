@@ -49,6 +49,21 @@ describe('useTodoStore', () => {
     expect(parsed[0].completed).toBe(true)
   })
 
+  it('should auto-save when deleting todo', () => {
+    const store = useTodoStore()
+    store.addTodo('Todo 1')
+    store.addTodo('Todo 2')
+    const todoId = store.todos.value[0]!.id
+
+    store.deleteTodo(todoId)
+
+    const saved = localStorage.getItem('storm-supply-todos')
+    expect(saved).toBeTruthy()
+    const parsed = JSON.parse(saved!)
+    expect(parsed).toHaveLength(1)
+    expect(parsed[0].text).toBe('Todo 2')
+  })
+
   it('should add new todo', () => {
     const store = useTodoStore()
 
