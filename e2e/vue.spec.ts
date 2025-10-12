@@ -104,3 +104,30 @@ test('should handle empty storage on first load', async ({ page, context }) => {
   await expect(todoItems).toHaveCount(1);
   await expect(todoItems.first()).toContainText('First todo');
 })
+
+test('should handle corrupted storage data gracefully', async ({ page }) => {
+  await page.goto('/');
+
+  // Inject corrupted data into localStorage
+  await page.evaluate(() => {
+    localStorage.setItem('todos', 'this is not valid JSON{[')
+  });
+
+  // Reload the page
+  await page.reload();
+
+  // Verify app loads with empty todo list (graceful fallback)
+  const todoList = page.locator('[data-testid="todo-list"]');
+  await expect(todoList).toBeVisible();
+
+  const todoItems = page.locator('[data-testid="todo-item"]');
+  await expect(todoItems).toHaveCount(0);
+
+  // Verify app is still functional despite corrupted data
+  const input = page.locator('[data-testid="todo-input"]');
+  await input.fill('Recovery todo');
+  await input.press('Enter');
+
+  await expect(todoItems).toHaveCount(1);
+  await expect(todoItems.first()).toContainText('Recovery todo');
+})
