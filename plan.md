@@ -8,10 +8,10 @@ Implement the ability to reorder todos in the list using two methods:
 ## Test Checklist
 
 ### Store Layer: Core Reordering Logic
-- [ ] Should move todo up by one position
-- [ ] Should not move first todo up (no-op)
-- [ ] Should move todo down by one position
-- [ ] Should not move last todo down (no-op)
+- [x] Should move todo up by one position
+- [x] Should not move first todo up (no-op)
+- [x] Should move todo down by one position
+- [x] Should not move last todo down (no-op)
 - [ ] Should move todo to specific index
 - [ ] Should handle moving to same index (no-op)
 - [ ] Should handle invalid todo id (no-op)
