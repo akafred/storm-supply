@@ -30,7 +30,7 @@ Implement the ability to reorder todos in the list using two methods:
 
 ### Component Layer: Drag and Drop
 - [x] Should make todo items draggable
-- [ ] Should add dragging visual state to item being dragged
+- [x] Should add dragging visual state to item being dragged
 - [ ] Should show drop target indicator when dragging over item
 - [ ] Should emit reorder event with old and new indices on drop
 - [ ] Should call store moveTodoToIndex on reorder event

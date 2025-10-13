@@ -131,4 +131,16 @@ describe('TodoItem', () => {
     const todoItem = wrapper.find('[data-testid="todo-item"]')
     expect(todoItem.attributes('draggable')).toBe('true')
   })
+
+  it('should add dragging visual state to item being dragged', async () => {
+    const todo = { id: 1, text: 'Buy milk', completed: false }
+    const wrapper = mount(TodoItem, {
+      props: { todo }
+    })
+
+    const todoItem = wrapper.find('[data-testid="todo-item"]')
+    await todoItem.trigger('dragstart')
+
+    expect(todoItem.classes()).toContain('dragging')
+  })
 })
