@@ -4,21 +4,8 @@
 # This runs the fast checks (coverage, tests, lint, type-check)
 # The commit message validation happens in commit-msg hook
 
-# Helper function to extract error messages from Claude hook JSON responses
-extract_error_message() {
-  STDERR_FILE=$1
-  # Try to extract systemMessage from JSON stderr, otherwise show raw output
-  if command -v jq >/dev/null 2>&1; then
-    ERROR_MSG=$(jq -r '.systemMessage // empty' "$STDERR_FILE" 2>/dev/null)
-    if [ -n "$ERROR_MSG" ]; then
-      echo "$ERROR_MSG" >&2
-    else
-      cat "$STDERR_FILE" >&2
-    fi
-  else
-    cat "$STDERR_FILE" >&2
-  fi
-}
+# Source shared helper functions
+. "$(dirname "$0")/_/extract-error-message.sh"
 
 echo "🔍 Running pre-commit validation..."
 
