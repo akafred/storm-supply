@@ -26,7 +26,7 @@ Implement the ability to reorder todos in the list using two methods:
 - [x] Should emit move-up event when up arrow clicked
 - [x] Should emit move-down event when down arrow clicked
 - [x] Should call store moveTodoUp when move-up emitted
-- [ ] Should call store moveTodoDown when move-down emitted
+- [x] Should call store moveTodoDown when move-down emitted
 
 ### Component Layer: Drag and Drop
 - [ ] Should make todo items draggable
