@@ -219,6 +219,7 @@ function shouldSkipFile(filePath) {
     /^e2e\//,
     /playwright-global-.*\.ts$/,
     /\.nycrc\.json$/,
+    /\.gitignore$/,
   ];
 
   return skipPatterns.some(pattern => pattern.test(filePath));
