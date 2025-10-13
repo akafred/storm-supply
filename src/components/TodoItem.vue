@@ -11,6 +11,7 @@ const emit = defineEmits<{
   toggle: [id: number]
   delete: [id: number]
   moveUp: [id: number]
+  moveDown: [id: number]
 }>()
 
 const handleToggle = () => {
@@ -24,12 +25,16 @@ const handleDelete = () => {
 const handleMoveUp = () => {
   emit('moveUp', props.todo.id)
 }
+
+const handleMoveDown = () => {
+  emit('moveDown', props.todo.id)
+}
 </script>
 
 <template>
   <div :class="{ completed: todo.completed }" data-testid="todo-item">
     <button data-testid="todo-move-up" :disabled="isFirst" @click="handleMoveUp">↑</button>
-    <button data-testid="todo-move-down" :disabled="isLast">↓</button>
+    <button data-testid="todo-move-down" :disabled="isLast" @click="handleMoveDown">↓</button>
     <input
       type="checkbox"
       :checked="todo.completed"
