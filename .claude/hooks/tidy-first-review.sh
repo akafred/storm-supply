@@ -35,6 +35,35 @@ else
   ')
 fi
 
+# Check prefix FIRST (before expensive Claude analysis)
+HAS_TIDY=$(echo "$COMMIT_MSG" | grep -c "^\[TIDY\]" || true)
+HAS_BEHAVIOR=$(echo "$COMMIT_MSG" | grep -c "^\[BEHAVIOR\]" || true)
+
+# Enforce that all commits use either [TIDY] or [BEHAVIOR]
+if [ "$HAS_TIDY" -eq 0 ] && [ "$HAS_BEHAVIOR" -eq 0 ]; then
+  JSON_OUTPUT=$(cat <<EOF
+{
+  "continue": false,
+  "suppressOutput": true,
+  "hookSpecificOutput": {
+    "hookEventName": "PreToolUse",
+    "permissionDecision": "ask",
+    "permissionDecisionReason": "⚠️  Commit message must start with either [TIDY] or [BEHAVIOR].
+
+- Use [TIDY] for structural changes (refactoring, renaming, documentation, tooling)
+- Use [BEHAVIOR] for behavioral changes (new features, bug fixes, tests)
+
+Current commit message: $COMMIT_MSG
+
+Do you want to proceed anyway, or update the commit message?"
+  }
+}
+EOF
+  )
+  echo "$JSON_OUTPUT" >&2
+  exit 2
+fi
+
 # Invoke Claude Code CLI for analysis using heredoc piped to stdin
 RESPONSE=$(cat <<ANALYSIS_PROMPT | claude -p
 Analyze the following git commit and determine:
@@ -94,36 +123,7 @@ if [ "$CHANGE_TYPE" = "UNKNOWN" ]; then
   fi
 fi
 
-# Check prefix
-HAS_TIDY=$(echo "$COMMIT_MSG" | grep -c "^\[TIDY\]" || true)
-HAS_BEHAVIOR=$(echo "$COMMIT_MSG" | grep -c "^\[BEHAVIOR\]" || true)
-
-# Enforce that all commits use either [TIDY] or [BEHAVIOR]
-if [ "$HAS_TIDY" -eq 0 ] && [ "$HAS_BEHAVIOR" -eq 0 ]; then
-  JSON_OUTPUT=$(cat <<EOF
-{
-  "continue": false,
-  "suppressOutput": true,
-  "hookSpecificOutput": {
-    "hookEventName": "PreToolUse",
-    "permissionDecision": "ask",
-    "permissionDecisionReason": "⚠️  Commit message must start with either [TIDY] or [BEHAVIOR].
-
-- Use [TIDY] for structural changes (refactoring, renaming, documentation, tooling)
-- Use [BEHAVIOR] for behavioral changes (new features, bug fixes, tests)
-
-Current commit message: $COMMIT_MSG
-
-Do you want to proceed anyway, or update the commit message?"
-  }
-}
-EOF
-  )
-  echo "$JSON_OUTPUT" >&2
-  exit 2
-fi
-
-# Validate
+# Validate prefix matches change type
 if [ "$CHANGE_TYPE" = "STRUCTURAL" ] && [ "$HAS_TIDY" -eq 0 ]; then
   JSON_OUTPUT=$(cat <<EOF
 {
