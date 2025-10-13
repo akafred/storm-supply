@@ -16,8 +16,8 @@ echo "1️⃣ Checking commit message prefix and change type..."
 STDERR=$(mktemp)
 
 # Create a mock JSON input for the Claude hook (since it expects stdin from Claude Code)
-# Escape the commit message properly for JSON
-ESCAPED_MSG=$(echo "$COMMIT_MSG" | sed 's/"/\\"/g' | sed ':a;N;$!ba;s/\n/\\n/g')
+# Escape the commit message properly for JSON using jq
+ESCAPED_MSG=$(echo "$COMMIT_MSG" | jq -Rs . | sed 's/^"//; s/"$//')
 MOCK_JSON=$(cat <<EOF
 {
   "tool_name": "Bash",
