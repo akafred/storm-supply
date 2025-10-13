@@ -14,7 +14,7 @@ Implement the ability to reorder todos in the list using two methods:
 - [x] Should not move last todo down (no-op)
 - [x] Should move todo to specific index
 - [x] Should handle moving to same index (no-op)
-- [ ] Should handle invalid todo id (no-op)
+- [x] Should handle invalid todo id (no-op)
 - [ ] Should handle out-of-bounds target index (clamp to valid range)
 - [ ] Should persist todos after reordering
 
