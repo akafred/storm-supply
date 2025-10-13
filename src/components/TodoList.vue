@@ -11,6 +11,7 @@ const emit = defineEmits<{
   delete: [id: number]
   moveUp: [id: number]
   moveDown: [id: number]
+  reorder: [payload: { oldIndex: number; newIndex: number }]
 }>()
 
 const handleToggle = (id: number) => {
@@ -28,6 +29,10 @@ const handleMoveUp = (id: number) => {
 const handleMoveDown = (id: number) => {
   emit('moveDown', id)
 }
+
+const handleReorder = (payload: { oldIndex: number; newIndex: number }) => {
+  emit('reorder', payload)
+}
 </script>
 
 <template>
@@ -37,12 +42,14 @@ const handleMoveDown = (id: number) => {
       v-for="(todo, index) in todos"
       :key="todo.id"
       :todo="todo"
+      :index="index"
       :isFirst="index === 0"
       :isLast="index === todos.length - 1"
       @toggle="handleToggle"
       @delete="handleDelete"
       @move-up="handleMoveUp"
       @move-down="handleMoveDown"
+      @reorder="handleReorder"
     />
   </div>
 </template>

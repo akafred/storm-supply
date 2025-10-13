@@ -24,13 +24,20 @@ const handleMoveUpTodo = (id: number) => {
 const handleMoveDownTodo = (id: number) => {
   store.moveTodoDown(id)
 }
+
+const handleReorderTodo = (payload: { oldIndex: number; newIndex: number }) => {
+  const todo = store.todos.value[payload.oldIndex]
+  if (todo) {
+    store.moveTodoToIndex(todo.id, payload.newIndex)
+  }
+}
 </script>
 
 <template>
   <div>
     <h1>Todo App</h1>
     <TodoInput @add="handleAddTodo" />
-    <TodoList :todos="store.todos.value" @toggle="handleToggleTodo" @delete="handleDeleteTodo" @move-up="handleMoveUpTodo" @move-down="handleMoveDownTodo" />
+    <TodoList :todos="store.todos.value" @toggle="handleToggleTodo" @delete="handleDeleteTodo" @move-up="handleMoveUpTodo" @move-down="handleMoveDownTodo" @reorder="handleReorderTodo" />
   </div>
 </template>
 

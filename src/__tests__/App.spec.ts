@@ -104,4 +104,39 @@ describe('App', () => {
     expect(updatedItems[1]!.text()).toContain('Third')
     expect(updatedItems[2]!.text()).toContain('Second')
   })
+
+  it('should call store moveTodoToIndex on reorder event', async () => {
+    const wrapper = mount(App)
+
+    // Add three todos
+    const input = wrapper.find('[data-testid="todo-input"]')
+    await input.setValue('First')
+    await input.trigger('keyup.enter')
+    await input.setValue('Second')
+    await input.trigger('keyup.enter')
+    await input.setValue('Third')
+    await input.trigger('keyup.enter')
+
+    // Get first todo and trigger drag-drop to third position
+    const todoItems = wrapper.findAll('[data-testid="todo-item"]')
+    const firstTodoItem = todoItems[0]!
+
+    // Simulate drag start on first item
+    await firstTodoItem.trigger('dragstart', {
+      dataTransfer: { setData: () => {}, getData: () => '0' }
+    })
+
+    // Simulate drop on third item
+    const thirdTodoItem = todoItems[2]!
+    await thirdTodoItem.trigger('drop', {
+      dataTransfer: { getData: () => '0' },
+      preventDefault: () => {}
+    })
+
+    // Verify order changed - First should now be at index 2
+    const updatedItems = wrapper.findAll('[data-testid="todo-item"]')
+    expect(updatedItems[0]!.text()).toContain('Second')
+    expect(updatedItems[1]!.text()).toContain('Third')
+    expect(updatedItems[2]!.text()).toContain('First')
+  })
 })
