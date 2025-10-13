@@ -212,6 +212,7 @@ function shouldSkipFile(filePath) {
     /\.yml$/,
     /\.yaml$/,
     /\/learning\//,
+    /\.husky\//,
     /\.claude\//,
     /\/scripts\//,
     /^scripts\//,
