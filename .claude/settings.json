@@ -15,19 +15,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": ".claude/hooks/tidy-first-review.sh"
-          },
-          {
-            "type": "command",
-            "command": ".claude/hooks/micro-commits.sh"
-          },
-          {
-            "type": "command",
-            "command": ".claude/hooks/coverage-check.sh"
-          },
-          {
-            "type": "command",
-            "command": ".claude/hooks/pre-commit.sh"
+            "command": ".claude/hooks/test-and-lint-check.sh"
           }
         ]
       }
