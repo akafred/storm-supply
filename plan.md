@@ -23,7 +23,7 @@ Implement the ability to reorder todos in the list using two methods:
 - [x] Should render down arrow button on todo items
 - [x] Should disable up arrow on first item
 - [x] Should disable down arrow on last item
-- [ ] Should emit move-up event when up arrow clicked
+- [x] Should emit move-up event when up arrow clicked
 - [ ] Should emit move-down event when down arrow clicked
 - [ ] Should call store moveTodoUp when move-up emitted
 - [ ] Should call store moveTodoDown when move-down emitted
