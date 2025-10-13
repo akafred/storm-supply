@@ -17,19 +17,47 @@ fi
 
 # Hook 1: Coverage check (diff-based coverage validation) - FAST
 echo "1️⃣ Checking test coverage on changed code..."
-if ! .claude/hooks/coverage-check.sh; then
+STDERR=$(mktemp)
+if ! .claude/hooks/coverage-check.sh 2>"$STDERR"; then
   echo "   ❌ Failed: Coverage validation"
+  # Try to extract systemMessage from JSON stderr, otherwise show raw output
+  if command -v jq >/dev/null 2>&1; then
+    ERROR_MSG=$(jq -r '.systemMessage // empty' "$STDERR" 2>/dev/null)
+    if [ -n "$ERROR_MSG" ]; then
+      echo "$ERROR_MSG" >&2
+    else
+      cat "$STDERR" >&2
+    fi
+  else
+    cat "$STDERR" >&2
+  fi
+  rm "$STDERR"
   exit 1
 fi
 echo "   ✅ Passed: Coverage validation"
+rm "$STDERR"
 
 # Hook 2: Test and lint check (run tests, linter, type checker)
 echo "2️⃣ Running tests, linter, and type checker..."
-if ! .claude/hooks/test-and-lint-check.sh; then
+STDERR=$(mktemp)
+if ! .claude/hooks/test-and-lint-check.sh 2>"$STDERR"; then
   echo "   ❌ Failed: Tests, linting, or type checking"
+  # Try to extract systemMessage from JSON stderr, otherwise show raw output
+  if command -v jq >/dev/null 2>&1; then
+    ERROR_MSG=$(jq -r '.systemMessage // empty' "$STDERR" 2>/dev/null)
+    if [ -n "$ERROR_MSG" ]; then
+      echo "$ERROR_MSG" >&2
+    else
+      cat "$STDERR" >&2
+    fi
+  else
+    cat "$STDERR" >&2
+  fi
+  rm "$STDERR"
   exit 1
 fi
 echo "   ✅ Passed: Tests, linting, and type checking"
+rm "$STDERR"
 
 echo "✅ Pre-commit validation passed"
 exit 0
