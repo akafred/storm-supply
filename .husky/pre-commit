@@ -18,10 +18,13 @@ if [ -z "$DIFF" ]; then
   exit 0
 fi
 
+# Create mock JSON input for Claude hooks (they expect stdin from Claude Code)
+MOCK_JSON='{"tool_name":"Bash","tool_input":{"command":"git commit"}}'
+
 # Hook 1: Coverage check (diff-based coverage validation) - FAST
 echo "1️⃣ Checking test coverage on changed code..."
 STDERR=$(mktemp)
-if ! .claude/hooks/coverage-check.sh 2>"$STDERR"; then
+if ! echo "$MOCK_JSON" | .claude/hooks/coverage-check.sh 2>"$STDERR"; then
   echo "   ❌ Failed: Coverage validation"
   extract_error_message "$STDERR"
   rm "$STDERR"
@@ -33,7 +36,7 @@ rm "$STDERR"
 # Hook 2: Test and lint check (run tests, linter, type checker)
 echo "2️⃣ Running tests, linter, and type checker..."
 STDERR=$(mktemp)
-if ! .claude/hooks/test-and-lint-check.sh 2>"$STDERR"; then
+if ! echo "$MOCK_JSON" | .claude/hooks/test-and-lint-check.sh 2>"$STDERR"; then
   echo "   ❌ Failed: Tests, linting, or type checking"
   extract_error_message "$STDERR"
   rm "$STDERR"
