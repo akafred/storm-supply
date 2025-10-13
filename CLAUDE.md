@@ -48,3 +48,24 @@ This project uses **[tdd-guard](https://github.com/nizos/tdd-guard)** to enforce
 4. Tests will pass, allowing the implementation
 
 See `.claude/TDD_GUARD.md` for details when needed.
+
+## Test Commands for AI Agents
+
+**Unit Tests:**
+- `npm run test:unit` - Run unit tests (interactive watch mode)
+- `npm run test:unit -- --run` - Run unit tests once and exit (for agents/CI)
+
+**E2E Tests:**
+- `npm run test:e2e` - Run e2e tests with browser UI (for interactive development)
+- `npm run test:e2e:headless` - Run e2e tests headless with list reporter (for agents/CI)
+- `npm run test:e2e:headless <file>` - Run specific e2e test file (e.g., `npm run test:e2e:headless todo-reordering.spec.ts`)
+
+**Coverage:**
+- `npm run test:coverage` - Generate coverage report
+- `npm run check-coverage` - Check coverage on changed code only
+- `npm run check-coverage:verbose` - Verbose coverage check with details
+
+**Important for Agents:**
+- Use `test:unit -- --run` instead of `test:unit` (watch mode never exits)
+- Use `test:e2e:headless` instead of `test:e2e` (opens browser UI that never closes)
+- The headless e2e command uses `--reporter=list` for clean text output
