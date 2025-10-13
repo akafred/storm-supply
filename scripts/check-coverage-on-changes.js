@@ -238,6 +238,9 @@ function isCodeLine(content) {
   // Only braces or semicolons (structural, not logic)
   if (/^[{}\s;]+$/.test(trimmed)) return false;
 
+  // HTML/template tags (opening and closing)
+  if (/^<\/?[\w-]+(\s[^>]*)?>$/.test(trimmed)) return false;
+
   // TypeScript type annotations and prop/emit declarations
   // These are compile-time only and not executable
   if (isTypeAnnotationLine(trimmed)) return false;
