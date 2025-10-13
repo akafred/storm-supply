@@ -19,7 +19,7 @@ Implement the ability to reorder todos in the list using two methods:
 - [x] Should persist todos after reordering
 
 ### Component Layer: Button Controls
-- [ ] Should render up arrow button on todo items
+- [x] Should render up arrow button on todo items
 - [ ] Should render down arrow button on todo items
 - [ ] Should disable up arrow on first item
 - [ ] Should disable down arrow on last item
