@@ -202,4 +202,20 @@ describe('TodoItem', () => {
 
     expect(wrapper.emitted()).not.toHaveProperty('reorder')
   })
+
+  it('should not emit reorder event when dragging item onto itself', async () => {
+    const todo = { id: 1, text: 'Buy milk', completed: false }
+    const wrapper = mount(TodoItem, {
+      props: { todo, index: 2 }
+    })
+
+    const todoItem = wrapper.find('[data-testid="todo-item"]')
+    const dropEvent = {
+      dataTransfer: { getData: () => '2' },
+      preventDefault: () => {}
+    }
+    await todoItem.trigger('drop', dropEvent)
+
+    expect(wrapper.emitted()).not.toHaveProperty('reorder')
+  })
 })

@@ -53,7 +53,9 @@ const handleDrop = (e: DragEvent) => {
   if (e.dataTransfer && props.index !== undefined) {
     const oldIndex = parseInt(e.dataTransfer.getData('text/plain'), 10)
     const newIndex = props.index
-    emit('reorder', { oldIndex, newIndex })
+    if (oldIndex !== newIndex) {
+      emit('reorder', { oldIndex, newIndex })
+    }
   }
 }
 </script>

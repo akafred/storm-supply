@@ -34,7 +34,7 @@ Implement the ability to reorder todos in the list using two methods:
 - [x] Should show drop target indicator when dragging over item
 - [x] Should emit reorder event with old and new indices on drop
 - [x] Should call store moveTodoToIndex on reorder event
-- [ ] Should handle dragging item onto itself (no-op)
+- [x] Should handle dragging item onto itself (no-op)
 - [ ] Should clear drag state after drop completes
 - [ ] Should clear drag state if drag is cancelled
 
