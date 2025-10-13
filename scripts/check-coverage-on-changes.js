@@ -223,7 +223,9 @@ function shouldSkipFile(filePath) {
 
 // Check if a line contains actual code (not just whitespace/comments)
 function isCodeLine(content) {
-  const trimmed = content.trim();
+  // Remove leading diff markers (+, -, space) before trimming
+  const cleanContent = content.replace(/^[+\- ]/, '');
+  const trimmed = cleanContent.trim();
 
   // Empty lines (blank lines)
   if (!trimmed) return false;
