@@ -4,6 +4,22 @@
 # This runs the fast checks (coverage, tests, lint, type-check)
 # The commit message validation happens in commit-msg hook
 
+# Helper function to extract error messages from Claude hook JSON responses
+extract_error_message() {
+  STDERR_FILE=$1
+  # Try to extract systemMessage from JSON stderr, otherwise show raw output
+  if command -v jq >/dev/null 2>&1; then
+    ERROR_MSG=$(jq -r '.systemMessage // empty' "$STDERR_FILE" 2>/dev/null)
+    if [ -n "$ERROR_MSG" ]; then
+      echo "$ERROR_MSG" >&2
+    else
+      cat "$STDERR_FILE" >&2
+    fi
+  else
+    cat "$STDERR_FILE" >&2
+  fi
+}
+
 echo "🔍 Running pre-commit validation..."
 
 # Get staged changes
@@ -20,17 +36,7 @@ echo "1️⃣ Checking test coverage on changed code..."
 STDERR=$(mktemp)
 if ! .claude/hooks/coverage-check.sh 2>"$STDERR"; then
   echo "   ❌ Failed: Coverage validation"
-  # Try to extract systemMessage from JSON stderr, otherwise show raw output
-  if command -v jq >/dev/null 2>&1; then
-    ERROR_MSG=$(jq -r '.systemMessage // empty' "$STDERR" 2>/dev/null)
-    if [ -n "$ERROR_MSG" ]; then
-      echo "$ERROR_MSG" >&2
-    else
-      cat "$STDERR" >&2
-    fi
-  else
-    cat "$STDERR" >&2
-  fi
+  extract_error_message "$STDERR"
   rm "$STDERR"
   exit 1
 fi
@@ -42,17 +48,7 @@ echo "2️⃣ Running tests, linter, and type checker..."
 STDERR=$(mktemp)
 if ! .claude/hooks/test-and-lint-check.sh 2>"$STDERR"; then
   echo "   ❌ Failed: Tests, linting, or type checking"
-  # Try to extract systemMessage from JSON stderr, otherwise show raw output
-  if command -v jq >/dev/null 2>&1; then
-    ERROR_MSG=$(jq -r '.systemMessage // empty' "$STDERR" 2>/dev/null)
-    if [ -n "$ERROR_MSG" ]; then
-      echo "$ERROR_MSG" >&2
-    else
-      cat "$STDERR" >&2
-    fi
-  else
-    cat "$STDERR" >&2
-  fi
+  extract_error_message "$STDERR"
   rm "$STDERR"
   exit 1
 fi
