@@ -3,6 +3,7 @@ import type { Todo } from '../types/todo'
 
 const props = defineProps<{
   todo: Todo
+  isFirst?: boolean
 }>()
 
 const emit = defineEmits<{
@@ -21,7 +22,7 @@ const handleDelete = () => {
 
 <template>
   <div :class="{ completed: todo.completed }" data-testid="todo-item">
-    <button data-testid="todo-move-up">↑</button>
+    <button data-testid="todo-move-up" :disabled="isFirst">↑</button>
     <button data-testid="todo-move-down">↓</button>
     <input
       type="checkbox"
