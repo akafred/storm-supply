@@ -311,5 +311,20 @@ describe('useTodoStore', () => {
       expect(store.todos.value[2]!.text).toBe('First')
       expect(store.todos.value[3]!.text).toBe('Fourth')
     })
+
+    it('should handle moving to same index (no-op)', () => {
+      const store = useTodoStore()
+      store.addTodo('First')
+      store.addTodo('Second')
+      store.addTodo('Third')
+
+      const secondId = store.todos.value[1]!.id
+
+      store.moveTodoToIndex(secondId, 1)
+
+      expect(store.todos.value[0]!.text).toBe('First')
+      expect(store.todos.value[1]!.text).toBe('Second')
+      expect(store.todos.value[2]!.text).toBe('Third')
+    })
   })
 })
