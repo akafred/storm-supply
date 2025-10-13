@@ -247,4 +247,30 @@ describe('TodoItem', () => {
     expect(todoItem.classes()).not.toContain('dragging')
     expect(todoItem.classes()).not.toContain('drop-target')
   })
+
+  it('should clear drag state if drag is cancelled', async () => {
+    const todo = { id: 1, text: 'Buy milk', completed: false }
+    const wrapper = mount(TodoItem, {
+      props: { todo, index: 0 }
+    })
+
+    const todoItem = wrapper.find('[data-testid="todo-item"]')
+
+    // Start dragging
+    await todoItem.trigger('dragstart', {
+      dataTransfer: { setData: () => {}, getData: () => '0' }
+    })
+    expect(todoItem.classes()).toContain('dragging')
+
+    // Drag over (set drop target state)
+    await todoItem.trigger('dragover', { preventDefault: () => {} })
+    expect(todoItem.classes()).toContain('drop-target')
+
+    // Cancel drag (dragend fires when drag is cancelled or completes)
+    await todoItem.trigger('dragend')
+
+    // Both drag states should be cleared
+    expect(todoItem.classes()).not.toContain('dragging')
+    expect(todoItem.classes()).not.toContain('drop-target')
+  })
 })

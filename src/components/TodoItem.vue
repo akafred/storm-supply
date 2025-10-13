@@ -60,6 +60,11 @@ const handleDrop = (e: DragEvent) => {
   isDragging.value = false
   isDropTarget.value = false
 }
+
+const handleDragEnd = () => {
+  isDragging.value = false
+  isDropTarget.value = false
+}
 </script>
 
 <template>
@@ -70,6 +75,7 @@ const handleDrop = (e: DragEvent) => {
     @dragstart="handleDragStart"
     @dragover="handleDragOver"
     @drop="handleDrop"
+    @dragend="handleDragEnd"
   >
     <button data-testid="todo-move-up" :disabled="isFirst" @click="handleMoveUp">↑</button>
     <button data-testid="todo-move-down" :disabled="isLast" @click="handleMoveDown">↓</button>
