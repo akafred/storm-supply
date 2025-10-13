@@ -225,7 +225,7 @@ function shouldSkipFile(filePath) {
 function isCodeLine(content) {
   const trimmed = content.trim();
 
-  // Empty lines
+  // Empty lines (blank lines)
   if (!trimmed) return false;
 
   // Single-line comments
@@ -236,7 +236,22 @@ function isCodeLine(content) {
   // Only braces or semicolons (structural, not logic)
   if (/^[{}\s;]+$/.test(trimmed)) return false;
 
+  // TypeScript type annotations and prop/emit declarations
+  // These are compile-time only and not executable
+  if (isTypeAnnotationLine(trimmed)) return false;
+
   return true;
+}
+
+// Check if a line is a TypeScript type annotation (not executable)
+function isTypeAnnotationLine(trimmed) {
+  // Property type annotations like "index?: number" or "name: string"
+  if (/^\w+\??:\s*[\w\[\]{}<>|&,\s:;]+$/.test(trimmed)) return true;
+
+  // Emit event type declarations like "reorder: [payload: { ... }]"
+  if (/^\w+:\s*\[.*\]$/.test(trimmed)) return true;
+
+  return false;
 }
 
 // Normalize file path to match lcov format
