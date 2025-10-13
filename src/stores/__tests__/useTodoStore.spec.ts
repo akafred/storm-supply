@@ -326,5 +326,28 @@ describe('useTodoStore', () => {
       expect(store.todos.value[1]!.text).toBe('Second')
       expect(store.todos.value[2]!.text).toBe('Third')
     })
+
+    it('should handle invalid todo id (no-op)', () => {
+      const store = useTodoStore()
+      store.addTodo('First')
+      store.addTodo('Second')
+      store.addTodo('Third')
+
+      // Try moving non-existent todo
+      store.moveTodoUp(999)
+      expect(store.todos.value[0]!.text).toBe('First')
+      expect(store.todos.value[1]!.text).toBe('Second')
+      expect(store.todos.value[2]!.text).toBe('Third')
+
+      store.moveTodoDown(999)
+      expect(store.todos.value[0]!.text).toBe('First')
+      expect(store.todos.value[1]!.text).toBe('Second')
+      expect(store.todos.value[2]!.text).toBe('Third')
+
+      store.moveTodoToIndex(999, 0)
+      expect(store.todos.value[0]!.text).toBe('First')
+      expect(store.todos.value[1]!.text).toBe('Second')
+      expect(store.todos.value[2]!.text).toBe('Third')
+    })
   })
 })
