@@ -67,3 +67,39 @@ test('should add dragging visual state when dragging todo item', async ({ page }
   // Verify the dragging visual state is applied
   await expect(secondTodo).toHaveClass(/dragging/);
 })
+
+test('should reorder todos using drag and drop', async ({ page }) => {
+  await page.goto('/');
+
+  // Add three todos
+  const input = page.locator('[data-testid="todo-input"]');
+  await input.fill('First todo');
+  await input.press('Enter');
+  await input.fill('Second todo');
+  await input.press('Enter');
+  await input.fill('Third todo');
+  await input.press('Enter');
+
+  // Verify initial order
+  const todoItems = page.locator('[data-testid="todo-item"]');
+  await expect(todoItems.nth(0)).toContainText('First todo');
+  await expect(todoItems.nth(1)).toContainText('Second todo');
+  await expect(todoItems.nth(2)).toContainText('Third todo');
+
+  // Drag first todo to third position
+  const firstTodo = todoItems.nth(0);
+  const thirdTodo = todoItems.nth(2);
+  await firstTodo.dragTo(thirdTodo);
+
+  // Verify new order - First should now be at the end
+  await expect(todoItems.nth(0)).toContainText('Second todo');
+  await expect(todoItems.nth(1)).toContainText('Third todo');
+  await expect(todoItems.nth(2)).toContainText('First todo');
+
+  // Verify persistence - reload page and check order is maintained
+  await page.reload();
+  const reloadedItems = page.locator('[data-testid="todo-item"]');
+  await expect(reloadedItems.nth(0)).toContainText('Second todo');
+  await expect(reloadedItems.nth(1)).toContainText('Third todo');
+  await expect(reloadedItems.nth(2)).toContainText('First todo');
+})
