@@ -45,14 +45,12 @@ if [ "$HAS_TIDY" -eq 0 ] && [ "$HAS_BEHAVIOR" -eq 0 ]; then
 {
   "continue": false,
   "suppressOutput": true,
-  "systemMessage": "⚠️  Commit message must start with either [TIDY] or [BEHAVIOR].
+  "systemMessage": "⚠️  BLOCKED: Commit message must start with either [TIDY] or [BEHAVIOR].
 
 - Use [TIDY] for structural changes (refactoring, renaming, documentation, tooling)
 - Use [BEHAVIOR] for behavioral changes (new features, bug fixes, tests)
 
 Current commit message: $COMMIT_MSG
-
-Do you want to proceed anyway, or update the commit message?"
   }
 }
 EOF
