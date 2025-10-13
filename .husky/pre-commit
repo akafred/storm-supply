@@ -1,0 +1,35 @@
+#!/bin/sh
+
+# Husky pre-commit hook that runs validation checks
+# This runs the fast checks (coverage, tests, lint, type-check)
+# The commit message validation happens in commit-msg hook
+
+echo "🔍 Running pre-commit validation..."
+
+# Get staged changes
+DIFF=$(git diff --cached 2>/dev/null)
+
+# If no staged changes, allow commit
+if [ -z "$DIFF" ]; then
+  echo "No staged changes, skipping validation"
+  exit 0
+fi
+
+# Hook 1: Coverage check (diff-based coverage validation) - FAST
+echo "1️⃣ Checking test coverage on changed code..."
+if ! .claude/hooks/coverage-check.sh; then
+  echo "   ❌ Failed: Coverage validation"
+  exit 1
+fi
+echo "   ✅ Passed: Coverage validation"
+
+# Hook 2: Test and lint check (run tests, linter, type checker)
+echo "2️⃣ Running tests, linter, and type checker..."
+if ! .claude/hooks/test-and-lint-check.sh; then
+  echo "   ❌ Failed: Tests, linting, or type checking"
+  exit 1
+fi
+echo "   ✅ Passed: Tests, linting, and type checking"
+
+echo "✅ Pre-commit validation passed"
+exit 0
