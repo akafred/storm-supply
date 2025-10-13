@@ -57,6 +57,8 @@ const handleDrop = (e: DragEvent) => {
       emit('reorder', { oldIndex, newIndex })
     }
   }
+  isDragging.value = false
+  isDropTarget.value = false
 }
 </script>
 

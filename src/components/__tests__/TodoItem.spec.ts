@@ -218,4 +218,33 @@ describe('TodoItem', () => {
 
     expect(wrapper.emitted()).not.toHaveProperty('reorder')
   })
+
+  it('should clear drag state after drop completes', async () => {
+    const todo = { id: 1, text: 'Buy milk', completed: false }
+    const wrapper = mount(TodoItem, {
+      props: { todo, index: 0 }
+    })
+
+    const todoItem = wrapper.find('[data-testid="todo-item"]')
+
+    // Start dragging
+    await todoItem.trigger('dragstart', {
+      dataTransfer: { setData: () => {}, getData: () => '0' }
+    })
+    expect(todoItem.classes()).toContain('dragging')
+
+    // Drag over another item (simulate drop target)
+    await todoItem.trigger('dragover', { preventDefault: () => {} })
+    expect(todoItem.classes()).toContain('drop-target')
+
+    // Drop
+    await todoItem.trigger('drop', {
+      dataTransfer: { getData: () => '1' },
+      preventDefault: () => {}
+    })
+
+    // Both drag states should be cleared
+    expect(todoItem.classes()).not.toContain('dragging')
+    expect(todoItem.classes()).not.toContain('drop-target')
+  })
 })
