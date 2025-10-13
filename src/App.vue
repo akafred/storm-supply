@@ -20,13 +20,17 @@ const handleDeleteTodo = (id: number) => {
 const handleMoveUpTodo = (id: number) => {
   store.moveTodoUp(id)
 }
+
+const handleMoveDownTodo = (id: number) => {
+  store.moveTodoDown(id)
+}
 </script>
 
 <template>
   <div>
     <h1>Todo App</h1>
     <TodoInput @add="handleAddTodo" />
-    <TodoList :todos="store.todos.value" @toggle="handleToggleTodo" @delete="handleDeleteTodo" @move-up="handleMoveUpTodo" />
+    <TodoList :todos="store.todos.value" @toggle="handleToggleTodo" @delete="handleDeleteTodo" @move-up="handleMoveUpTodo" @move-down="handleMoveDownTodo" />
   </div>
 </template>
 

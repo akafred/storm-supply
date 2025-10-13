@@ -79,4 +79,29 @@ describe('App', () => {
     expect(updatedItems[1]!.text()).toContain('First')
     expect(updatedItems[2]!.text()).toContain('Third')
   })
+
+  it('should call store moveTodoDown when move-down emitted', async () => {
+    const wrapper = mount(App)
+
+    // Add three todos
+    const input = wrapper.find('[data-testid="todo-input"]')
+    await input.setValue('First')
+    await input.trigger('keyup.enter')
+    await input.setValue('Second')
+    await input.trigger('keyup.enter')
+    await input.setValue('Third')
+    await input.trigger('keyup.enter')
+
+    // Get second todo and click down button
+    const todoItems = wrapper.findAll('[data-testid="todo-item"]')
+    const secondTodo = todoItems[1]!
+    const downButton = secondTodo.find('[data-testid="todo-move-down"]')
+    await downButton.trigger('click')
+
+    // Verify order changed
+    const updatedItems = wrapper.findAll('[data-testid="todo-item"]')
+    expect(updatedItems[0]!.text()).toContain('First')
+    expect(updatedItems[1]!.text()).toContain('Third')
+    expect(updatedItems[2]!.text()).toContain('Second')
+  })
 })

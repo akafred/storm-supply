@@ -10,6 +10,7 @@ const emit = defineEmits<{
   toggle: [id: number]
   delete: [id: number]
   moveUp: [id: number]
+  moveDown: [id: number]
 }>()
 
 const handleToggle = (id: number) => {
@@ -22,6 +23,10 @@ const handleDelete = (id: number) => {
 
 const handleMoveUp = (id: number) => {
   emit('moveUp', id)
+}
+
+const handleMoveDown = (id: number) => {
+  emit('moveDown', id)
 }
 </script>
 
@@ -37,6 +42,7 @@ const handleMoveUp = (id: number) => {
       @toggle="handleToggle"
       @delete="handleDelete"
       @move-up="handleMoveUp"
+      @move-down="handleMoveDown"
     />
   </div>
 </template>
