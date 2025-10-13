@@ -26,42 +26,54 @@ echo "🔍 Running pre-commit validation hooks..." >&2
 
 # Hook 1: Tidy-First Review (prefix and change type validation)
 echo "1️⃣ Checking commit message prefix and change type..." >&2
-TIDY_OUTPUT=$(echo "$STDIN_INPUT" | .claude/hooks/tidy-first-review.sh 2>&1)
+# Capture stderr separately from stdout
+TIDY_STDERR=$(mktemp)
+echo "$STDIN_INPUT" | .claude/hooks/tidy-first-review.sh 2>"$TIDY_STDERR"
 TIDY_EXIT=$?
 
 if [ $TIDY_EXIT -ne 0 ]; then
-  echo "$TIDY_OUTPUT" >&2
+  cat "$TIDY_STDERR" >&2
+  rm "$TIDY_STDERR"
   exit $TIDY_EXIT
 fi
+rm "$TIDY_STDERR"
 
 # Hook 2: Micro-commits check (single intent validation)
 echo "2️⃣ Checking for single intent (micro-commit)..." >&2
-MICRO_OUTPUT=$(echo "$STDIN_INPUT" | .claude/hooks/micro-commits.sh 2>&1)
+MICRO_STDERR=$(mktemp)
+echo "$STDIN_INPUT" | .claude/hooks/micro-commits.sh 2>"$MICRO_STDERR"
 MICRO_EXIT=$?
 
 if [ $MICRO_EXIT -ne 0 ]; then
-  echo "$MICRO_OUTPUT" >&2
+  cat "$MICRO_STDERR" >&2
+  rm "$MICRO_STDERR"
   exit $MICRO_EXIT
 fi
+rm "$MICRO_STDERR"
 
 # Hook 3: Coverage check (diff-based coverage validation)
 echo "3️⃣ Checking test coverage on changed code..." >&2
-COVERAGE_OUTPUT=$(echo "$STDIN_INPUT" | .claude/hooks/coverage-check.sh 2>&1)
+COVERAGE_STDERR=$(mktemp)
+echo "$STDIN_INPUT" | .claude/hooks/coverage-check.sh 2>"$COVERAGE_STDERR"
 COVERAGE_EXIT=$?
 
 if [ $COVERAGE_EXIT -ne 0 ]; then
-  echo "$COVERAGE_OUTPUT" >&2
+  cat "$COVERAGE_STDERR" >&2
+  rm "$COVERAGE_STDERR"
   exit $COVERAGE_EXIT
 fi
+rm "$COVERAGE_STDERR"
 
 # Hook 4: Test and lint check (run tests, linter, type checker)
 echo "4️⃣ Running tests, linter, and type checker..." >&2
-TEST_OUTPUT=$(echo "$STDIN_INPUT" | .claude/hooks/test-and-lint-check.sh 2>&1)
+TEST_STDERR=$(mktemp)
+echo "$STDIN_INPUT" | .claude/hooks/test-and-lint-check.sh 2>"$TEST_STDERR"
 TEST_EXIT=$?
 
 if [ $TEST_EXIT -ne 0 ]; then
   echo "❌ Tests, linting, or type checking failed" >&2
-  echo "$TEST_OUTPUT" >&2
+  cat "$TEST_STDERR" >&2
+  rm "$TEST_STDERR"
   # Return proper JSON response for blocking
   cat >&2 <<EOF
 {
@@ -71,6 +83,7 @@ if [ $TEST_EXIT -ne 0 ]; then
 EOF
   exit $TEST_EXIT
 fi
+rm "$TEST_STDERR"
 
 # All hooks passed
 echo "✅ All pre-commit validation hooks passed" >&2
