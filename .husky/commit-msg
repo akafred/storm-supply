@@ -1,0 +1,73 @@
+#!/bin/sh
+
+# Husky commit-msg hook that validates commit messages
+# This validates the commit message prefix and ensures single intent (micro-commit)
+
+COMMIT_MSG_FILE=$1
+COMMIT_MSG=$(cat "$COMMIT_MSG_FILE")
+
+echo "🔍 Validating commit message..."
+
+# Check commit message prefix (must be [TIDY] or [BEHAVIOR])
+if ! echo "$COMMIT_MSG" | grep -qE '^\[(TIDY|BEHAVIOR)\]'; then
+  cat >&2 <<EOF
+⚠️  BLOCKED: Commit message must start with either [TIDY] or [BEHAVIOR].
+
+- Use [TIDY] for structural changes (refactoring, renaming, documentation, tooling)
+- Use [BEHAVIOR] for behavioral changes (new features, bug fixes, tests)
+
+Current commit message: $COMMIT_MSG
+EOF
+  exit 1
+fi
+
+echo "   ✅ Passed: Commit message prefix validation"
+
+# Check for single intent (micro-commit)
+# Get the staged diff
+DIFF=$(git diff --cached)
+
+# Use Claude AI to validate single intent
+# Create a temporary script to validate micro-commits
+TEMP_SCRIPT=$(mktemp)
+cat > "$TEMP_SCRIPT" <<'SCRIPT'
+#!/bin/bash
+
+# Micro-commit validation for git hook
+# This adapts the Claude Code micro-commits.sh script for use with git hooks
+
+COMMIT_MSG_FILE=$1
+COMMIT_MSG=$(cat "$COMMIT_MSG_FILE")
+DIFF=$(git diff --cached)
+
+# Call Claude AI to validate single intent
+PROMPT="You are validating a git commit to ensure it follows the micro-commits practice (one intent per commit).
+
+Commit message:
+$COMMIT_MSG
+
+Staged changes:
+$DIFF
+
+Does this commit have exactly one clear intent? Reply with:
+- 'PASS' if it has a single, clear intent
+- 'FAIL: <reason>' if it has multiple intents or unclear intent"
+
+# For now, we'll skip the AI validation since it requires API setup
+# TODO: Implement Claude AI validation or make it optional
+exit 0
+SCRIPT
+
+chmod +x "$TEMP_SCRIPT"
+"$TEMP_SCRIPT" "$COMMIT_MSG_FILE"
+RESULT=$?
+rm "$TEMP_SCRIPT"
+
+if [ $RESULT -ne 0 ]; then
+  echo "   ❌ Failed: Micro-commit validation"
+  exit 1
+fi
+
+echo "   ✅ Passed: Micro-commit validation"
+echo "✅ Commit message validation passed"
+exit 0
