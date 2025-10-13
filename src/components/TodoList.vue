@@ -9,6 +9,7 @@ defineProps<{
 const emit = defineEmits<{
   toggle: [id: number]
   delete: [id: number]
+  moveUp: [id: number]
 }>()
 
 const handleToggle = (id: number) => {
@@ -18,17 +19,24 @@ const handleToggle = (id: number) => {
 const handleDelete = (id: number) => {
   emit('delete', id)
 }
+
+const handleMoveUp = (id: number) => {
+  emit('moveUp', id)
+}
 </script>
 
 <template>
   <div data-testid="todo-list">
     <p v-if="todos.length === 0">No todos yet</p>
     <TodoItem
-      v-for="todo in todos"
+      v-for="(todo, index) in todos"
       :key="todo.id"
       :todo="todo"
+      :isFirst="index === 0"
+      :isLast="index === todos.length - 1"
       @toggle="handleToggle"
       @delete="handleDelete"
+      @move-up="handleMoveUp"
     />
   </div>
 </template>

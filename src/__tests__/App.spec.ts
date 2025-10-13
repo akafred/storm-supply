@@ -54,4 +54,29 @@ describe('App', () => {
     todoItems = wrapper.findAll('[data-testid="todo-item"]')
     expect(todoItems).toHaveLength(0)
   })
+
+  it('should call store moveTodoUp when move-up emitted', async () => {
+    const wrapper = mount(App)
+
+    // Add three todos
+    const input = wrapper.find('[data-testid="todo-input"]')
+    await input.setValue('First')
+    await input.trigger('keyup.enter')
+    await input.setValue('Second')
+    await input.trigger('keyup.enter')
+    await input.setValue('Third')
+    await input.trigger('keyup.enter')
+
+    // Get second todo and click up button
+    const todoItems = wrapper.findAll('[data-testid="todo-item"]')
+    const secondTodo = todoItems[1]!
+    const upButton = secondTodo.find('[data-testid="todo-move-up"]')
+    await upButton.trigger('click')
+
+    // Verify order changed
+    const updatedItems = wrapper.findAll('[data-testid="todo-item"]')
+    expect(updatedItems[0]!.text()).toContain('Second')
+    expect(updatedItems[1]!.text()).toContain('First')
+    expect(updatedItems[2]!.text()).toContain('Third')
+  })
 })
