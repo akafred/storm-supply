@@ -95,4 +95,17 @@ describe('TodoItem', () => {
     const downButton = wrapper.find('[data-testid="todo-move-down"]')
     expect(downButton.attributes('disabled')).toBeDefined()
   })
+
+  it('should emit move-up event when up arrow clicked', async () => {
+    const todo = { id: 1, text: 'Buy milk', completed: false }
+    const wrapper = mount(TodoItem, {
+      props: { todo }
+    })
+
+    const upButton = wrapper.find('[data-testid="todo-move-up"]')
+    await upButton.trigger('click')
+
+    expect(wrapper.emitted()).toHaveProperty('moveUp')
+    expect(wrapper.emitted('moveUp')?.[0]).toEqual([1])
+  })
 })
