@@ -73,12 +73,23 @@ export function useTodoStore() {
     }
   }
 
+  function moveTodoToIndex(id: number, targetIndex: number) {
+    const currentIndex = todos.value.findIndex(t => t.id === id)
+    if (currentIndex >= 0) {
+      const todo = todos.value[currentIndex]!
+      todos.value.splice(currentIndex, 1)
+      todos.value.splice(targetIndex, 0, todo)
+      saveTodos()
+    }
+  }
+
   return {
     todos,
     addTodo,
     toggleTodo,
     deleteTodo,
     moveTodoUp,
-    moveTodoDown
+    moveTodoDown,
+    moveTodoToIndex
   }
 }

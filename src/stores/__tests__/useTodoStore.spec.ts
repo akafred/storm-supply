@@ -294,5 +294,22 @@ describe('useTodoStore', () => {
       expect(store.todos.value[1]!.text).toBe('Second')
       expect(store.todos.value[2]!.text).toBe('Third')
     })
+
+    it('should move todo to specific index', () => {
+      const store = useTodoStore()
+      store.addTodo('First')
+      store.addTodo('Second')
+      store.addTodo('Third')
+      store.addTodo('Fourth')
+
+      const firstId = store.todos.value[0]!.id
+
+      store.moveTodoToIndex(firstId, 2)
+
+      expect(store.todos.value[0]!.text).toBe('Second')
+      expect(store.todos.value[1]!.text).toBe('Third')
+      expect(store.todos.value[2]!.text).toBe('First')
+      expect(store.todos.value[3]!.text).toBe('Fourth')
+    })
   })
 })

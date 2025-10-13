@@ -12,7 +12,7 @@ Implement the ability to reorder todos in the list using two methods:
 - [x] Should not move first todo up (no-op)
 - [x] Should move todo down by one position
 - [x] Should not move last todo down (no-op)
-- [ ] Should move todo to specific index
+- [x] Should move todo to specific index
 - [ ] Should handle moving to same index (no-op)
 - [ ] Should handle invalid todo id (no-op)
 - [ ] Should handle out-of-bounds target index (clamp to valid range)
