@@ -3,6 +3,9 @@
 # Husky commit-msg hook that validates commit messages
 # This validates the commit message prefix and ensures single intent (micro-commit)
 
+# Source shared helper functions
+. "$(dirname "$0")/_/extract-error-message.sh"
+
 COMMIT_MSG_FILE=$1
 COMMIT_MSG=$(cat "$COMMIT_MSG_FILE")
 
