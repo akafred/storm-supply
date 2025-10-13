@@ -45,10 +45,7 @@ if [ "$HAS_TIDY" -eq 0 ] && [ "$HAS_BEHAVIOR" -eq 0 ]; then
 {
   "continue": false,
   "suppressOutput": true,
-  "hookSpecificOutput": {
-    "hookEventName": "PreToolUse",
-    "permissionDecision": "ask",
-    "permissionDecisionReason": "⚠️  Commit message must start with either [TIDY] or [BEHAVIOR].
+  "systemMessage": "⚠️  Commit message must start with either [TIDY] or [BEHAVIOR].
 
 - Use [TIDY] for structural changes (refactoring, renaming, documentation, tooling)
 - Use [BEHAVIOR] for behavioral changes (new features, bug fixes, tests)
