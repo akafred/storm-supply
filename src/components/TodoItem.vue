@@ -6,6 +6,7 @@ const props = defineProps<{
   todo: Todo
   isFirst?: boolean
   isLast?: boolean
+  index?: number
 }>()
 
 const emit = defineEmits<{
@@ -13,9 +14,11 @@ const emit = defineEmits<{
   delete: [id: number]
   moveUp: [id: number]
   moveDown: [id: number]
+  reorder: [payload: { oldIndex: number; newIndex: number }]
 }>()
 
 const isDragging = ref(false)
+const isDropTarget = ref(false)
 
 const handleToggle = () => {
   emit('toggle', props.todo.id)
@@ -33,17 +36,36 @@ const handleMoveDown = () => {
   emit('moveDown', props.todo.id)
 }
 
-const handleDragStart = () => {
+const handleDragStart = (e: DragEvent) => {
   isDragging.value = true
+  if (e.dataTransfer && props.index !== undefined) {
+    e.dataTransfer.setData('text/plain', String(props.index))
+  }
+}
+
+const handleDragOver = (e: DragEvent) => {
+  e.preventDefault()
+  isDropTarget.value = true
+}
+
+const handleDrop = (e: DragEvent) => {
+  e.preventDefault()
+  if (e.dataTransfer && props.index !== undefined) {
+    const oldIndex = parseInt(e.dataTransfer.getData('text/plain'), 10)
+    const newIndex = props.index
+    emit('reorder', { oldIndex, newIndex })
+  }
 }
 </script>
 
 <template>
   <div
-    :class="{ completed: todo.completed, dragging: isDragging }"
+    :class="{ completed: todo.completed, dragging: isDragging, 'drop-target': isDropTarget }"
     data-testid="todo-item"
     draggable="true"
     @dragstart="handleDragStart"
+    @dragover="handleDragOver"
+    @drop="handleDrop"
   >
     <button data-testid="todo-move-up" :disabled="isFirst" @click="handleMoveUp">↑</button>
     <button data-testid="todo-move-down" :disabled="isLast" @click="handleMoveDown">↓</button>

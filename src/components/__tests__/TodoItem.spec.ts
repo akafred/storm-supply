@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import TodoItem from '../TodoItem.vue'
 
@@ -142,5 +142,64 @@ describe('TodoItem', () => {
     await todoItem.trigger('dragstart')
 
     expect(todoItem.classes()).toContain('dragging')
+  })
+
+  it('should show drop target indicator when dragging over item', async () => {
+    const todo = { id: 1, text: 'Buy milk', completed: false }
+    const wrapper = mount(TodoItem, {
+      props: { todo }
+    })
+
+    const todoItem = wrapper.find('[data-testid="todo-item"]')
+    await todoItem.trigger('dragover', { preventDefault: () => {} })
+
+    expect(todoItem.classes()).toContain('drop-target')
+  })
+
+  it('should emit reorder event with old and new indices on drop', async () => {
+    const todo = { id: 1, text: 'Buy milk', completed: false }
+    const wrapper = mount(TodoItem, {
+      props: { todo, index: 2 }
+    })
+
+    const todoItem = wrapper.find('[data-testid="todo-item"]')
+    const dropEvent = { dataTransfer: { getData: () => '0' } }
+    await todoItem.trigger('drop', dropEvent)
+
+    expect(wrapper.emitted()).toHaveProperty('reorder')
+    const reorderEvent = wrapper.emitted('reorder')?.[0]
+    expect(reorderEvent).toEqual([{ oldIndex: 0, newIndex: 2 }])
+  })
+
+  it('should set dataTransfer data on dragstart', async () => {
+    const todo = { id: 1, text: 'Buy milk', completed: false }
+    const wrapper = mount(TodoItem, {
+      props: { todo, index: 3 }
+    })
+
+    const todoItem = wrapper.find('[data-testid="todo-item"]')
+    const dataTransfer = {
+      setData: vi.fn(),
+      getData: vi.fn()
+    }
+    await todoItem.trigger('dragstart', { dataTransfer })
+
+    expect(dataTransfer.setData).toHaveBeenCalledExactlyOnceWith('text/plain', '3')
+  })
+
+  it('should not emit reorder event when index prop is missing', async () => {
+    const todo = { id: 1, text: 'Buy milk', completed: false }
+    const wrapper = mount(TodoItem, {
+      props: { todo }
+    })
+
+    const todoItem = wrapper.find('[data-testid="todo-item"]')
+    const dropEvent = {
+      dataTransfer: { getData: () => '0' },
+      preventDefault: () => {}
+    }
+    await todoItem.trigger('drop', dropEvent)
+
+    expect(wrapper.emitted()).not.toHaveProperty('reorder')
   })
 })
