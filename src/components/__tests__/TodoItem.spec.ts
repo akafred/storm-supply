@@ -85,4 +85,14 @@ describe('TodoItem', () => {
     const upButton = wrapper.find('[data-testid="todo-move-up"]')
     expect(upButton.attributes('disabled')).toBeDefined()
   })
+
+  it('should disable down arrow on last item', () => {
+    const todo = { id: 1, text: 'Buy milk', completed: false }
+    const wrapper = mount(TodoItem, {
+      props: { todo, isLast: true }
+    })
+
+    const downButton = wrapper.find('[data-testid="todo-move-down"]')
+    expect(downButton.attributes('disabled')).toBeDefined()
+  })
 })
