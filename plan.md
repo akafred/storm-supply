@@ -16,7 +16,7 @@ Implement the ability to reorder todos in the list using two methods:
 - [x] Should handle moving to same index (no-op)
 - [x] Should handle invalid todo id (no-op)
 - [x] Should handle out-of-bounds target index (clamp to valid range)
-- [ ] Should persist todos after reordering
+- [x] Should persist todos after reordering
 
 ### Component Layer: Button Controls
 - [ ] Should render up arrow button on todo items
