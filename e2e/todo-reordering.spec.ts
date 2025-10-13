@@ -24,9 +24,19 @@ test('should reorder todos using arrow buttons', async ({ page }) => {
   const upButton = secondTodo.locator('[data-testid="todo-move-up"]');
   await upButton.click();
 
-  // Verify new order
+  // Verify new order after moving up
   await expect(todoItems.nth(0)).toContainText('Second todo');
   await expect(todoItems.nth(1)).toContainText('First todo');
+  await expect(todoItems.nth(2)).toContainText('Third todo');
+
+  // Now move second todo (now at position 0) down using down arrow button
+  const nowFirstTodo = todoItems.nth(0);
+  const downButton = nowFirstTodo.locator('[data-testid="todo-move-down"]');
+  await downButton.click();
+
+  // Verify order after moving down - should be back to original
+  await expect(todoItems.nth(0)).toContainText('First todo');
+  await expect(todoItems.nth(1)).toContainText('Second todo');
   await expect(todoItems.nth(2)).toContainText('Third todo');
 })
 
