@@ -373,5 +373,36 @@ describe('useTodoStore', () => {
       expect(store.todos.value[1]!.text).toBe('Third')
       expect(store.todos.value[2]!.text).toBe('Second')
     })
+
+    it('should persist todos after reordering', () => {
+      const saveSpy = vi.spyOn(todoStorage, 'saveTodos')
+      const store = useTodoStore()
+      store.addTodo('First')
+      store.addTodo('Second')
+      store.addTodo('Third')
+
+      saveSpy.mockClear()
+
+      const secondId = store.todos.value[1]!.id
+
+      // Test moveTodoUp persistence
+      store.moveTodoUp(secondId)
+      expect(saveSpy).toHaveBeenCalledTimes(1)
+      expect(saveSpy).toHaveBeenCalledExactlyOnceWith(store.todos.value)
+
+      saveSpy.mockClear()
+
+      // Test moveTodoDown persistence
+      store.moveTodoDown(secondId)
+      expect(saveSpy).toHaveBeenCalledTimes(1)
+      expect(saveSpy).toHaveBeenCalledExactlyOnceWith(store.todos.value)
+
+      saveSpy.mockClear()
+
+      // Test moveTodoToIndex persistence
+      store.moveTodoToIndex(secondId, 2)
+      expect(saveSpy).toHaveBeenCalledTimes(1)
+      expect(saveSpy).toHaveBeenCalledExactlyOnceWith(store.todos.value)
+    })
   })
 })
