@@ -12,6 +12,9 @@ import { defineConfig, devices } from '@playwright/test'
  */
 export default defineConfig({
   testDir: './e2e',
+  /* Global setup and teardown for coverage collection */
+  globalSetup: process.env.E2E_COVERAGE ? './playwright-global-setup.ts' : undefined,
+  globalTeardown: process.env.E2E_COVERAGE ? './playwright-global-teardown.ts' : undefined,
   /* Maximum time one test can run for. */
   timeout: 30 * 1000,
   expect: {
