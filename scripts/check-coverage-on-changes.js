@@ -82,7 +82,7 @@ function log(message, verbose) {
 function getGitDiff(base, verbose) {
   try {
     log(`\nFetching git diff against ${base}...`, verbose);
-    const diff = execSync(`git diff ${base}...HEAD`, { encoding: 'utf8' });
+    const diff = execSync(`git diff ${base}`, { encoding: 'utf8' });
 
     if (!diff.trim()) {
       log('No changes detected.', verbose);
