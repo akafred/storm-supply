@@ -121,4 +121,14 @@ describe('TodoItem', () => {
     expect(wrapper.emitted()).toHaveProperty('moveDown')
     expect(wrapper.emitted('moveDown')?.[0]).toEqual([1])
   })
+
+  it('should make todo items draggable', () => {
+    const todo = { id: 1, text: 'Buy milk', completed: false }
+    const wrapper = mount(TodoItem, {
+      props: { todo }
+    })
+
+    const todoItem = wrapper.find('[data-testid="todo-item"]')
+    expect(todoItem.attributes('draggable')).toBe('true')
+  })
 })

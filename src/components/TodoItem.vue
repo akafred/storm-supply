@@ -32,7 +32,7 @@ const handleMoveDown = () => {
 </script>
 
 <template>
-  <div :class="{ completed: todo.completed }" data-testid="todo-item">
+  <div :class="{ completed: todo.completed }" data-testid="todo-item" draggable="true">
     <button data-testid="todo-move-up" :disabled="isFirst" @click="handleMoveUp">↑</button>
     <button data-testid="todo-move-down" :disabled="isLast" @click="handleMoveDown">↓</button>
     <input
