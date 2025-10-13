@@ -55,4 +55,14 @@ describe('TodoItem', () => {
     expect(wrapper.emitted()).toHaveProperty('delete')
     expect(wrapper.emitted('delete')?.[0]).toEqual([1])
   })
+
+  it('should render up arrow button on todo items', () => {
+    const todo = { id: 1, text: 'Buy milk', completed: false }
+    const wrapper = mount(TodoItem, {
+      props: { todo }
+    })
+
+    const upButton = wrapper.find('[data-testid="todo-move-up"]')
+    expect(upButton.exists()).toBe(true)
+  })
 })

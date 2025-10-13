@@ -21,6 +21,7 @@ const handleDelete = () => {
 
 <template>
   <div :class="{ completed: todo.completed }" data-testid="todo-item">
+    <button data-testid="todo-move-up">↑</button>
     <input
       type="checkbox"
       :checked="todo.completed"
