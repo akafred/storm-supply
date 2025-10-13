@@ -349,5 +349,29 @@ describe('useTodoStore', () => {
       expect(store.todos.value[1]!.text).toBe('Second')
       expect(store.todos.value[2]!.text).toBe('Third')
     })
+
+    it('should handle out-of-bounds target index (clamp to valid range)', () => {
+      const store = useTodoStore()
+      store.addTodo('First')
+      store.addTodo('Second')
+      store.addTodo('Third')
+
+      const secondId = store.todos.value[1]!.id
+
+      // Move to negative index - should clamp to start (index 0)
+      store.moveTodoToIndex(secondId, -5)
+      expect(store.todos.value[0]!.text).toBe('Second')
+      expect(store.todos.value[1]!.text).toBe('First')
+      expect(store.todos.value[2]!.text).toBe('Third')
+
+      // Reset
+      store.moveTodoToIndex(secondId, 1)
+
+      // Move to index beyond array length - should clamp to end
+      store.moveTodoToIndex(secondId, 100)
+      expect(store.todos.value[0]!.text).toBe('First')
+      expect(store.todos.value[1]!.text).toBe('Third')
+      expect(store.todos.value[2]!.text).toBe('Second')
+    })
   })
 })
